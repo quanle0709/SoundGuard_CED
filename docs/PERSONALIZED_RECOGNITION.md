@@ -113,6 +113,14 @@ Across 165 sound embeddings, wall latency was 84.5 ms median and 211.0 ms p95; t
 
 The VIVOS result was carried forward without re-running voice inference: 19/20 known utterances were correctly accepted, 25/25 unfamiliar-speaker utterances were rejected, and the final open-set result remained 44/45 with zero false accepts or misidentifications. Its EfficientAT/WeSpeaker revisions and checksums remain those in the model table above. Dataset-level fusion could not form an accepted sound/voice pair because the frozen sound margin rejected every sound holdout; deterministic fusion behavior remains covered by automated regression tests.
 
+### Focused sound-calibration follow-up
+
+`tools/evaluate_personalized_recognition_sound_calibration.py` implements a staged diagnose/seal/select/evaluate workflow and refuses to overwrite a seal or repeat prospective scoring. The ignored run `benchmark_results/personalized_recognition_sound_calibration/20260915T213330+0700/` confirmed that all 30 old known clips passed the 0.72 score gate and failed only the 0.08 margin. Stored prototypes exactly matched rebuilt centroids; top-1 by profile was dog bark 10/10, car horn 10/10, and siren 9/10. No validation, profile-loading, or threshold-comparison defect caused the rejection.
+
+The new development set used 71 rows and the sealed prospective set used 60 known plus 104 unknown clips. Their `fsID` values are disjoint from each other and all 150 old rows. The prospective manifest was sealed at SHA-256 `5cbd54f94761611de70f409f196b0e2fa0cac766a434706aa013b2a3e612e828` before candidate scoring. A development-selected mean-seven-source prototype with margin 0.04 improved correct acceptance from 0/15 to 6/15 while matching 0/50 observed false accepts; the 95% Wilson upper bound for 0/50 remains 7.13%.
+
+On the one sealed prospective run, frozen mean5/margin-0.08 achieved 52/60 top-1, 0/60 correct accepted, and 0/104 false accepts. The selected mean7/margin-0.04 candidate achieved 51/60 top-1 and 33/60 correct accepted, but produced 1/104 false accepts (a street-music clip accepted as `CAR HORN`; 95% Wilson interval 0.17-5.25%) and siren remained weak at 12/20 top-1 and 5/20 accepted. It failed the prospective safety gate. No production threshold, prototype method, schema, or default changed. Frozen Familiar Sounds remains safely conservative but is not useful for accepting these broad UrbanSound8K classes; the candidate is evidence for further calibration research, not support for household deployment.
+
 ## Remaining manual checks
 
 Physical microphone, real household custom sounds, real consenting familiar/unfamiliar speakers, simultaneous CED/STT/model CPU contention, and OLED readability/priority require hardware/user testing. Thresholds were not calibrated on a diverse target-user cohort. Overlapping speakers, very short speech, playback/replay, reverberation, noise, illness, and microphone changes can cause rejection or misidentification.
