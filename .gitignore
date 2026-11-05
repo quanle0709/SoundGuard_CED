@@ -107,5 +107,14 @@ researcher_test.wav
 
 # Repository-refresh staging and paper drafts are never public artifacts.
 tmp/
+mobile/toolchain/
+mobile/local-data/
+mobile/artifacts/
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/android/**/build/
+mobile/deploy/.env
+mobile/deploy/data/
+mobile/deploy/models/
 docs/paper/*draft*.pdf
 docs/paper/*Draft*.pdf

@@ -3,7 +3,6 @@ import time
 from pathlib import Path
 
 import numpy as np
-import sounddevice as sd
 import soundfile as sf
 
 
@@ -13,6 +12,7 @@ _PROCESSED_WAV_PATH = _TEMP_DIR / "soundguard_speech_recording.wav"
 
 
 def list_input_devices() -> list[dict]:
+    import sounddevice as sd
     devices = sd.query_devices()
     if not isinstance(devices, list):
         return []
@@ -47,6 +47,7 @@ def _countdown() -> None:
 
 def record_audio(duration_seconds: int, device_index: int | None = None) -> Path:
     """Record mono audio from the selected microphone and save it as a WAV file."""
+    import sounddevice as sd
     if duration_seconds <= 0:
         raise ValueError("duration_seconds must be greater than 0")
 

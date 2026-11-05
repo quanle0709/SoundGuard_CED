@@ -20,7 +20,7 @@ import numpy as np
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
-MODEL_CACHE = REPOSITORY_ROOT / "benchmark_data" / "external" / "personalized_recognition_models"
+MODEL_CACHE = Path(os.environ.get("SOUNDGUARD_MODEL_CACHE", REPOSITORY_ROOT / "benchmark_data" / "external" / "personalized_recognition_models"))
 EFFICIENTAT_ROOT = MODEL_CACHE / "EfficientAT"
 EFFICIENTAT_REVISION = "a425fdce92572e602a1d5634799bd9f1f2efa806"
 EFFICIENTAT_WEIGHT_URL = (
@@ -269,8 +269,8 @@ class Worker:
 
 
 def main() -> None:
-    worker_temp = MODEL_CACHE.parent / "personalized_recognition_tmp"
-    numba_cache = MODEL_CACHE.parent / "personalized_recognition_numba_cache"
+    worker_temp = Path(os.environ.get("SOUNDGUARD_WORKER_TEMP",MODEL_CACHE.parent / "personalized_recognition_tmp"))
+    numba_cache = Path(os.environ.get("NUMBA_CACHE_DIR",MODEL_CACHE.parent / "personalized_recognition_numba_cache"))
     worker_temp.mkdir(parents=True, exist_ok=True)
     numba_cache.mkdir(parents=True, exist_ok=True)
     os.environ["TEMP"] = os.environ["TMP"] = str(worker_temp)

@@ -1,0 +1,44 @@
+{
+  "boundary": "public WAV realtime -> TCP WebSocket -> real VAD/CED -> SG bytes",
+  "google": "disabled, no synthetic transcript",
+  "hardware": "not connected",
+  "cold_ready_seconds": 10.764999999999418,
+  "result": {
+    "audio_samples": 144000,
+    "elapsed_s": 10.827999999994063,
+    "event_counts": {
+      "active": 1,
+      "metrics": 11,
+      "alert_state": 2,
+      "subtitle": 2,
+      "environmental_sound": 3,
+      "clock": 1,
+      "timing": 1
+    },
+    "nonempty_event_counts": {
+      "clock": 1,
+      "environmental_sound": 1
+    },
+    "server_arrival_frame_end_to_event": {
+      "ced": {
+        "n": 1,
+        "p50_ms": 2586.5862369537354,
+        "p95_ms": 2586.5862369537354,
+        "max_ms": 2586.5862369537354
+      }
+    },
+    "replay_send_lag": {
+      "n": 157,
+      "p50_ms": 8.000000005937258,
+      "p95_ms": 15.99999999464492,
+      "max_ms": 28.00000000267755
+    },
+    "model_metrics": {
+      "peak_rss_bytes": 532574208,
+      "max_queue_lag_ms": 110.00000000058208,
+      "dropped_frames": 0,
+      "ced_windows_dropped": 0,
+      "cpu_one_core_percent": 21.068064277809853
+    }
+  }
+}
