@@ -1,7 +1,7 @@
 import numpy as np
 import librosa
 import torch
-from transformers import pipeline
+from transformers import AutoFeatureExtractor, pipeline
 
 from soundguard.detection.sound_taxonomy import map_ced_label, semantic_ced_enabled
 
@@ -40,6 +40,10 @@ def _get_classifier():
         _MODEL = pipeline(
             task="audio-classification",
             model=model_source,
+            # Transformers 4.x does not infer the extractor for this custom
+            # model. Resolve the same pinned preprocessing config explicitly.
+            feature_extractor=AutoFeatureExtractor.from_pretrained(
+                model_source, trust_remote_code=True, **model_kwargs),
             trust_remote_code=True,
             device=device,
             **model_kwargs,
@@ -67,7 +71,9 @@ def classify_audio_file(file_path):
 
     predictions = classifier(
         {"array": audio, "sampling_rate": sr},
-        top_k=None,
+        # The public result has always retained only these five candidates.
+        # An explicit integer also works with older Transformers pipelines.
+        top_k=5,
         function_to_apply="sigmoid",
     )
 

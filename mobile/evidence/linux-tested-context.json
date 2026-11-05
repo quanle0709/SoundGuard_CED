@@ -1,0 +1,234 @@
+{
+  "files": [
+    {
+      "path": "mobile/README.md",
+      "sha256": "da5c2739f1bf4982c2a74a39f44108bfcaf78884471f18a90e0bcf7283d36846"
+    },
+    {
+      "path": "mobile/__init__.py",
+      "sha256": "9b0d69bd7c31b408379f5520f2b67f3220f76c9074cab254cc12f817f05aa9e1"
+    },
+    {
+      "path": "mobile/deploy/Caddyfile",
+      "sha256": "5d8e249f24fcd7a6e33163c7b5e5b832f8b9bb98dd87a0472df1a15b2451d7d9"
+    },
+    {
+      "path": "mobile/deploy/Dockerfile",
+      "sha256": "6ae1baee8ddbf9b614b5273cb4c2f99425b881cc1297eb5515b6c94149b489d9"
+    },
+    {
+      "path": "mobile/deploy/Dockerfile.dockerignore",
+      "sha256": "f602f2c809b18a7ad41e42b39030423e6458d1d5bb6009f97d3097035260ee52"
+    },
+    {
+      "path": "mobile/deploy/compose.yaml",
+      "sha256": "812f6eac310e5dfa9f1a4859dc345aee9118f1c6d1dde4b2e1e8d7d667bdbd24"
+    },
+    {
+      "path": "mobile/deploy/env.example",
+      "sha256": "9692bf21ebad83f39b0e5c05301c3f6ff8a46d0d90d97418b913a6d2517a3c4b"
+    },
+    {
+      "path": "mobile/deploy/requirements.lock",
+      "sha256": "9bcf27fa9cd070cfb2c2304f371d093d9133833cff716d684da315f153f7870c"
+    },
+    {
+      "path": "mobile/docker_smoke.py",
+      "sha256": "e00311b517333216f2732cb79f502636f3eb4ded9f2e8d4e711eda7705d5a65d"
+    },
+    {
+      "path": "mobile/package_server.py",
+      "sha256": "29ce8e1607962f4da6e3b51daa38a939918b780393fb54a6b17892a0b58648e6"
+    },
+    {
+      "path": "mobile/provision.py",
+      "sha256": "a27981f0e034d39032e45d56d5ef1577d41ac5f771fb069576461eda59a2a71b"
+    },
+    {
+      "path": "mobile/replay.py",
+      "sha256": "f0b7aa8b770cc0a7d8ec9f7f9e6d72f511d8bac84b4db9e69a1a847730820373"
+    },
+    {
+      "path": "mobile/server/__init__.py",
+      "sha256": "d57752d8df2fcfd3bfa617c3d30a65d773ec31d46f339e6293c71c3b53ed9da5"
+    },
+    {
+      "path": "mobile/server/__main__.py",
+      "sha256": "2f2c6c2b8160c9b5775fc41cd1a019ca4d010b34e3a13083540b4d9461e52c46"
+    },
+    {
+      "path": "mobile/server/app.py",
+      "sha256": "e65ffbbd0e3122d15891c206223925b6f3de2730a063133f6f89c4d0f5c17de3"
+    },
+    {
+      "path": "mobile/server/contract.py",
+      "sha256": "086f38183b2fb1a06b12257f5253d338fb0fe9d02b2f6da44196b70c4274895f"
+    },
+    {
+      "path": "mobile/server/embedding.py",
+      "sha256": "abfb957022de21866a80c7f406c76f86d79c33b082aeb1595f92ec92c7acb2f6"
+    },
+    {
+      "path": "mobile/server/enrollment.py",
+      "sha256": "bef244cef40a5183b1ccc84632d1fa1574468a1a09291cf3ae2b7606cd86f93e"
+    },
+    {
+      "path": "mobile/server/personalized.py",
+      "sha256": "c480e780b4a701d3152f5167c83e0f0a7b114e0b33dfc0084580322e02b14cff"
+    },
+    {
+      "path": "mobile/server/profiles.py",
+      "sha256": "ab4794f45f69f5875d96cf1b11ca54422bc25598785c3e9c88b633cf244d2146"
+    },
+    {
+      "path": "mobile/server/runtime.py",
+      "sha256": "8318abf262eb881984dea14a8db27acf6a839e0456b32cbf27beada618d3ed35"
+    },
+    {
+      "path": "personalization/__init__.py",
+      "sha256": "999c22cb0771588ab674825e8d26655f0b00fab2f362495377e1b2cbd70cc767"
+    },
+    {
+      "path": "personalization/default_profile.json",
+      "sha256": "387ccaf5979d829d381487fd195c642f10de86b7b48362e59d5369c386a82df1"
+    },
+    {
+      "path": "personalization/priority_adapter.py",
+      "sha256": "bc5ae842f6be96c7072906c83d3589f8f9d58ce2bb2ebe31c053ef8b1d84e98a"
+    },
+    {
+      "path": "personalization/profile_generator.py",
+      "sha256": "e95051979680381c2a8be79f8b155004de57954b2a1ceb007b70e743be508244"
+    },
+    {
+      "path": "personalization/profile_manager.py",
+      "sha256": "588b83c8f52ba56c63d8d0927ae4a45a0b8113b70ac1f1e3eca75dbda5ef7a64"
+    },
+    {
+      "path": "personalization/profile_validator.py",
+      "sha256": "20c7f0e23753d2e023fd11fb43a84a043e6778393b68f5f36ca36c8d50321c45"
+    },
+    {
+      "path": "personalization/recognition.py",
+      "sha256": "e53c5a8f912e56359844c94bacf46ffb83578e262df559a53f9749e6aabdf318"
+    },
+    {
+      "path": "personalization/recognition_model_worker.py",
+      "sha256": "31e48efb15d780c03a82ad3ddb1b6a0cd0011992da36c350c9bb212bb948169d"
+    },
+    {
+      "path": "personalization/role_knowledge.py",
+      "sha256": "27ac37b788a4ef42a3b8f42001833cee049a89b73e643a81bbad9f9dc24a295e"
+    },
+    {
+      "path": "personalization/runtime.py",
+      "sha256": "5e46e66bd4b4ec5323e177ed346bac41185e95521387e416ce11418a755a193e"
+    },
+    {
+      "path": "personalization/schemas.py",
+      "sha256": "0284786eafed8e2f7da1b51b1b139e2080df45db66f82b76e19bc7b01bc0bbb6"
+    },
+    {
+      "path": "personalization/sound_labels.py",
+      "sha256": "59cd5f6d4ac03bfed7a7fede5400f27a4b258e7a3f83b271814b0d868fd3be26"
+    },
+    {
+      "path": "personalization/web_server.py",
+      "sha256": "a822f89f2d30fd4cf0e3be764f87404ec8c8ecdbdcf7e59de9043c0b91fc1774"
+    },
+    {
+      "path": "soundguard/__init__.py",
+      "sha256": "8166d57bb67156cf0c5eecad348f1a57292035a596493382e85450164289c686"
+    },
+    {
+      "path": "soundguard/app.py",
+      "sha256": "077c03b43982e31ee4e3be43d77a475268b18f6ca8cc46418c88786f85264702"
+    },
+    {
+      "path": "soundguard/audio/__init__.py",
+      "sha256": "6477a2b02ae44887ac2a443f0ec97ae67cde67f7523092cb7894727765c0212a"
+    },
+    {
+      "path": "soundguard/audio/audio_capture.py",
+      "sha256": "6bacdb1bc6884624e7efb52aacb814e71ecb1fb6bfbe33f61ebe07116c0e7569"
+    },
+    {
+      "path": "soundguard/audio/audio_pipeline.py",
+      "sha256": "8992e9a0afaca58f916e12d5052e261ef2d42ebbd7b65790a24375f536fb34e4"
+    },
+    {
+      "path": "soundguard/audio/streaming_audio.py",
+      "sha256": "6c5365ec9068b74c7062f49f5c213ccc38803759484a1f0b3760126909824d42"
+    },
+    {
+      "path": "soundguard/detection/__init__.py",
+      "sha256": "76a5fc0378d20a61d14f181ef9c451916ccaef497e04eb063d69140abd5bf3a5"
+    },
+    {
+      "path": "soundguard/detection/hud_awareness.py",
+      "sha256": "6e4411122b4e48ab2a3040d38b3104deee967b9c745e57c0ddf09148d4db8833"
+    },
+    {
+      "path": "soundguard/detection/sound_classifier.py",
+      "sha256": "ca89c37867d53ae20f49fe5f3cafb6f265a5dd5037dd7a30ed43eb058c8d522f"
+    },
+    {
+      "path": "soundguard/detection/sound_taxonomy.py",
+      "sha256": "1f6b94f8e31376aa58c7d53ea875e8bd166a66dbc7e624eab46adeabd2e7a17c"
+    },
+    {
+      "path": "soundguard/display/__init__.py",
+      "sha256": "53789d2ca5fe1190186f4160e04f5ab755a56052d4834fcce06bef27c8b8258b"
+    },
+    {
+      "path": "soundguard/display/display_transport.py",
+      "sha256": "8c13229c8c8b6cd1461a665f4b3983a7cacec74fc4e7ed3997f495560587fdd0"
+    },
+    {
+      "path": "soundguard/emergency/__init__.py",
+      "sha256": "bb25143e14c4ffd87a6beae131b70b61c45d73a6cab1f951a4234d452a2b6d4e"
+    },
+    {
+      "path": "soundguard/emergency/alert_mapper.py",
+      "sha256": "23e14350e6c89b2c21402482d1d4f6852e096353866c58932556cfb8dc47b8d7"
+    },
+    {
+      "path": "soundguard/emergency/emergency_system.py",
+      "sha256": "9aca81e7fce168817b2e60c8b28b5e2bd8b6821c95dde32f04b009dee4d90cb2"
+    },
+    {
+      "path": "soundguard/emergency/emergency_v3.py",
+      "sha256": "58e2e1544ab197a5b378808978a402b20ce865db77c8efa76f2185889a43a347"
+    },
+    {
+      "path": "soundguard/emergency/fusion_engine.py",
+      "sha256": "533fd6a32180038aabd321a10d96841e1d7e7c1c6a310ca78867b4db6966c072"
+    },
+    {
+      "path": "soundguard/paths.py",
+      "sha256": "69418d7e7813f4c178ca0e72fcae3b86eb3d55d99305c69ce0826ed57d2ad234"
+    },
+    {
+      "path": "soundguard/speech/__init__.py",
+      "sha256": "7a0151a40548593746702b80fa02194923a2128b6c6ad64e3ae8ca02bc507ae2"
+    },
+    {
+      "path": "soundguard/speech/live_speech_to_text.py",
+      "sha256": "76f8af58d35cdfac347d177613334f73b4e04b7b49e5ae3bfaa074dae91b236b"
+    },
+    {
+      "path": "soundguard/speech/speech_enhancer.py",
+      "sha256": "f62216a849c8070d47d4f6bf8ca193863da9854c7a3df3f470aa0a1a6461cbc5"
+    },
+    {
+      "path": "soundguard/speech/speech_recognizer.py",
+      "sha256": "c88faa3198c9160309ff84c2edb2a767562a37dba00e85675a7529a3390939d6"
+    },
+    {
+      "path": "soundguard/speech/voice_activity_detector.py",
+      "sha256": "a73e2869bb3f90627d7b7b4dc847fe865881f312c47a0c2a15d6b10a226da1e2"
+    }
+  ],
+  "archive_sha256": "ae82efb25d1037db033e6c983123cb6bdc0fb7e244dc244c8d99809ae8117743",
+  "image_contents": "pending Linux build"
+}

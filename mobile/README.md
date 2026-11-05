@@ -6,16 +6,17 @@ Repo laptop gốc vẫn ở `D:\AI_Projects\SoundGuard_CED`. Không reset, push,
 nâng thư viện chung hoặc nạp firmware trong lần triển khai này.
 
 **Có APK debug, firmware BLE, firmware USB dự phòng và backend chạy model thật
-qua WebSocket cục bộ. Chưa nghiệm thu điện thoại → WSS/4G → OLED.** Điện thoại,
-kính chưa cắm; chưa có VPS/domain. Google STT thật chưa chạy trong phép thử mới.
+qua WebSocket cục bộ, gồm Docker/Linux. Chưa nghiệm thu điện thoại → WSS/4G → OLED.**
+Samsung A31 đã nhận mic/CED; người dùng xác nhận Google STT tiếng Việt đạt.
+Kính vẫn chờ kết nối; chưa có VPS/domain. Xem [nghiệm thu Linux](evidence/LINUX-ACCEPTANCE.md).
 
 ## Bằng chứng hiện có
 
 | Tính năng | Phần đã build/test | Thiết bị/dịch vụ thật đã kiểm tra | Phần còn chờ / giới hạn |
 |---|---|---|---|
 | Baseline gốc | 287 tests + 7 subtests; 4 warnings | Python Windows | Có 6 test untracked chỉ nằm ở repo gốc |
-| Regression worktree | 302 tests + 7 subtests; 4 warnings | Python Windows, fixture gốc chỉ đọc | 281 tracked baseline + 21 mobile; Google golden là mock |
-| Android | APK có chữ ký hợp lệ, 5 unit/contract tests; lint 0 errors | Build trên Windows; chưa điện thoại | Còn warnings giao diện/localization/API; chờ cài và kiểm UI/mic |
+| Regression worktree | 307 tests + 7 subtests; 4 warnings | Python Windows, fixture gốc chỉ đọc; chạy lại sau sửa Linux | 281 tracked baseline + 26 mobile; Google golden là mock |
+| Android | APK có chữ ký hợp lệ, 5 unit/contract tests; lint 0 errors | Samsung A31 đã cài/mở, mic chó/còi và STT tiếng Việt đã thử | Còn checklist vòng đời app/BLE/4G; STT được người dùng xác nhận |
 | Firmware | `usb_restore` và `esp32c3_ble` build được; hash/dry-run đạt | Chưa kính thật | Chưa flash, chưa quan sát OLED/BLE vật lý |
 | V2 realtime 10 phút | 120 cửa sổ CED; 0 dropped frames; 0 dropped CED windows | WebSocket TCP localhost, Silero/CED thật | WAV chó sủa công khai lặp; Google tắt |
 | CED timing | P50 112 ms, P95 264 ms, N=120 | Windows localhost | Từ cuối frame **đã tới server** đến event; vẫn cộng cửa sổ 5 giây/voting, không phải độ trễ âm thanh → mắt |
@@ -23,7 +24,7 @@ kính chưa cắm; chưa có VPS/domain. Google STT thật chưa chạy trong ph
 | Stop/Start giữ ấm | Stop → ready khoảng 1,63 giây | Một lần trong smoke localhost | Chưa số liệu tự phục hồi 4G |
 | Familiar sound | Prototype từ 2 WAV ESC-50; test WAV khác và UNKNOWN | EfficientAT thật trên Windows | Fixture kỹ thuật, chưa nghiên cứu độ chính xác người dùng hoặc vòng trên điện thoại |
 | Familiar voice | Worker preload gồm xử lý đầu vào | WeSpeaker thật trên Windows | Chưa enrollment/test giọng từ điện thoại |
-| Linux | Dockerfile, Compose/Caddy, lock SHA-256, context allowlist | Chưa Docker/VPS | Chưa build/run image vì máy không có Docker/WSL |
+| Linux | Image build đạt, model ready 11,25 s; replay 30 s + đuôi 4 s, 6 sự kiện CED có nhãn, 0 frame/cửa sổ rớt | Docker Engine 29.9.3, Ubuntu 24.04.5, WSL2 | Google tắt trong phép thử Linux; chưa VPS/WSS/4G |
 
 Kết quả JSON: `evidence/realtime-10min.json`, `optional-public-smoke.json`.
 Không chuyển số liệu desktop Layer 1/2/3 thành số liệu mobile.
@@ -125,10 +126,11 @@ Bytes câu thử do backend encode bằng codec SG. `R:id` chỉ báo display() 
 
 ### Thử Docker/Linux cục bộ trước khi thuê VPS
 
-Máy hiện tại chưa có Docker/WSL tại lần kiểm tra 05/11. Script dưới đây đã chuẩn bị;
-**chưa có kết quả chạy Linux**. Cần WSL2 + Ubuntu và Docker Engine hoạt động trước.
-Distro/VHD, Docker layers và swap phải đặt trên D: vì ổ C gần đầy. Máy chỉ có
-khoảng 8 GB RAM tổng; smoke dùng 2 CPU/3 GB, không đại diện VPS 4 vCPU/8 GB.
+Đã cài WSL 3.0.3 và Docker Engine; nghiệm thu Linux đạt ngày 05/11/2026.
+Distro/VHD và Docker layers nằm trong `mobile/toolchain/wsl-ubuntu` trên D:;
+swap nằm ở `mobile/toolchain/wsl-swap.vhdx`. WSL runtime được cài trên C:.
+WSL giới hạn 4 GB RAM/2 CPU, swap 1 GB; container smoke giới hạn 2 CPU/3 GB.
+Máy có khoảng 8 GB RAM tổng; số liệu này không đại diện VPS 4 vCPU/8 GB.
 Không dùng cổng 8766 đang phục vụ Samsung; smoke mở riêng localhost:18766.
 
 Trong Ubuntu/WSL, tại worktree trên D: (Docker context phải là local Linux):
@@ -147,6 +149,9 @@ Token riêng chỉ dùng cho smoke, Google tắt; file WAV chỉ mount read-only
 đưa vào image. Container tự dừng sau test, image/model cache giữ để chạy lại.
 Kết quả nằm ở `mobile/local-data/linux-smoke-*/result.json`; chỉ có `passed: true`
 sau khi mọi kiểm tra thực sự đạt. Bỏ `--provision` khi model đã có manifest hợp lệ.
+Cache cũ chỉ có CED cần chạy lại `--provision`: CedConfig còn phụ thuộc bảng 527 nhãn
+AudioSet từ `topel/ConvNeXt-Tiny-AT`; bước provision mới ghim revision và kiểm SHA-256.
+Container đã phân loại được cả khi dùng `--network none`, với cache mount read-only.
 
 Hướng dẫn chính thức: [cài WSL](https://learn.microsoft.com/en-us/windows/wsl/install),
 [chọn vị trí distro](https://learn.microsoft.com/en-us/windows/wsl/basic-commands),
@@ -183,7 +188,8 @@ docker compose ps
 Model được provision một lần; live offline, cache model mount read-only, một Uvicorn
 process/một model process/một stream demo. Caddy tự lấy certificate hợp lệ.
 `requirements.lock` đã resolve cho CPython3.12 Linux x86_64 và có hashes; môi trường
-Linux này khác bản Windows baseline nên **phải build và replay lại** trước khi thi.
+Linux này khác bản Windows baseline; đã build và replay cục bộ, nhưng vẫn cần
+nghiệm thu trên VPS thực tế trước khi thi.
 Target Docker `dtln` là tùy chọn chưa kiểm trên Linux; DTLN không tự download.
 Không bật EfficientSED V3 cho mobile v1: adapter desktop hiện có đọc pipe không timeout,
 chưa đạt điều kiện cách ly độ trễ trên VPS. V2 là nền đã kiểm chứng ở máy hiện tại.

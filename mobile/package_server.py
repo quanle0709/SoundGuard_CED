@@ -26,6 +26,6 @@ def main():
     with tarfile.open(output) as bundle:
         assert bundle.getnames()==[x["path"] for x in manifest]
         assert all(not any(x in n for x in ("human_study","participant_data",".env",".wav",".venv")) for n in bundle.getnames())
-    (root/"mobile/evidence/server-context.json").write_text(json.dumps({"files":manifest,"archive_sha256":hashlib.sha256(output.read_bytes()).hexdigest(),"image_contents":"pending Linux build"},indent=2),encoding="utf-8")
+    (root/"mobile/evidence/server-context.json").write_text(json.dumps({"files":manifest,"archive_sha256":hashlib.sha256(output.read_bytes()).hexdigest(),"image_contents":"Archive inspection only; recorded Linux image hashes and replay are in linux-image-files.json and linux-smoke.json"},indent=2),encoding="utf-8")
     print(f"Verified source allowlist: {len(manifest)} files")
 if __name__=="__main__":main()

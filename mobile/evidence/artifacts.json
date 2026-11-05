@@ -67,9 +67,14 @@
       "sha256": "74b56ccf162cd9b49bdf37c84a34767db83adf1375255a36fcbb362358aca5a3"
     },
     {
+      "path": "mobile/artifacts/server-context-linux-tested.tar.gz",
+      "bytes": 140554,
+      "sha256": "ae82efb25d1037db033e6c983123cb6bdc0fb7e244dc244c8d99809ae8117743"
+    },
+    {
       "path": "mobile/artifacts/server-context.tar.gz",
-      "bytes": 138933,
-      "sha256": "2688780f45bc490e52e7655478b01d63176269b8fb0ee443b1daf72eedb530b4"
+      "bytes": 139979,
+      "sha256": "63350e948d4c85e2af25f65f127890762eb657046ea5b64ff32a3760b81417d9"
     },
     {
       "path": "mobile/artifacts/usb-baseline/boot_app0.bin",

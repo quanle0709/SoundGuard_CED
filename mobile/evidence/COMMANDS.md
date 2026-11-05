@@ -1,5 +1,10 @@
 # Commands and interpretation
 
+Update 2026-11-05: real Docker/Linux build, offline model classification and
+30-second WebSocket replay now pass. See [LINUX-ACCEPTANCE.md](LINUX-ACCEPTANCE.md)
+for the exact image, measurements, reproduced failures/fixes and remaining scope.
+Earlier "pending Linux" and "no phone" entries below are historical checkpoints.
+
 Working directory for new code: `D:/AI_Projects/SoundGuard_CED/tmp/hearvis-mobile`.
 Python shorthand below is original `D:/AI_Projects/SoundGuard_CED/.venv/Scripts/python.exe`.
 No shared packages upgraded; websockets15.0.1 and build/lock tools live under ignored

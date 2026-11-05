@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "runtime_files_checked": 49,
+  "tested_image_id": "sha256:4760f5471fe78a5f2878f8de53d880ca566d6e92c36fca78ce0351e4081ac127",
+  "tested_archive_sha256": "ae82efb25d1037db033e6c983123cb6bdc0fb7e244dc244c8d99809ae8117743",
+  "final_archive_sha256": "63350e948d4c85e2af25f65f127890762eb657046ea5b64ff32a3760b81417d9",
+  "regression": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "314",
+    "time": "71.151",
+    "timestamp": "2026-11-05T20:35:46.624392+07:00",
+    "hostname": "LAPTOP-DI9K0CBE"
+  },
+  "note": "Every /app file matches final source archive; archive-only docs and packaging metadata changed after smoke."
+}

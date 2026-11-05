@@ -1,8 +1,12 @@
 {$HEARVIS_DOMAIN} {
-    request_body { max_size 900KB }
+    request_body {
+        max_size 900KB
+    }
     reverse_proxy backend:8766 {
         stream_timeout 30m
-        transport http { response_header_timeout 120s }
+        transport http {
+            response_header_timeout 120s
+        }
     }
     # Access logging is intentionally not enabled. App enforces Bearer auth.
 }

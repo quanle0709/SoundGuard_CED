@@ -6,7 +6,7 @@
     },
     {
       "path": "mobile/deploy/Caddyfile",
-      "sha256": "af5abb36a11c8cca5efeda9eea342d83f4e0d7256142b84230b6d9f82b52166d"
+      "sha256": "5d8e249f24fcd7a6e33163c7b5e5b832f8b9bb98dd87a0472df1a15b2451d7d9"
     },
     {
       "path": "mobile/deploy/compose.yaml",
@@ -34,15 +34,15 @@
     },
     {
       "path": "mobile/package_server.py",
-      "sha256": "29ce8e1607962f4da6e3b51daa38a939918b780393fb54a6b17892a0b58648e6"
+      "sha256": "b1e3f838b61e8cccba580338a96a1857377a11532c551f024dcee30743a7ae3d"
     },
     {
       "path": "mobile/provision.py",
-      "sha256": "29f3518ce81b88881d51ccc8d3e72bd1ad326c873a3fcdabcd85c9f9d79a98a6"
+      "sha256": "a27981f0e034d39032e45d56d5ef1577d41ac5f771fb069576461eda59a2a71b"
     },
     {
       "path": "mobile/README.md",
-      "sha256": "da5c2739f1bf4982c2a74a39f44108bfcaf78884471f18a90e0bcf7283d36846"
+      "sha256": "89230af8e257f0e799517e5005145a7d83b0fe2714522cce6c4ee69de0ffe28f"
     },
     {
       "path": "mobile/replay.py",
@@ -170,7 +170,7 @@
     },
     {
       "path": "soundguard/detection/sound_classifier.py",
-      "sha256": "8a24fb8539f84c29487eedde9004f9f5a6b08244129647121fff5b6fa4186cff"
+      "sha256": "ca89c37867d53ae20f49fe5f3cafb6f265a5dd5037dd7a30ed43eb058c8d522f"
     },
     {
       "path": "soundguard/detection/sound_taxonomy.py",
@@ -229,6 +229,6 @@
       "sha256": "a73e2869bb3f90627d7b7b4dc847fe865881f312c47a0c2a15d6b10a226da1e2"
     }
   ],
-  "archive_sha256": "2688780f45bc490e52e7655478b01d63176269b8fb0ee443b1daf72eedb530b4",
-  "image_contents": "pending Linux build"
+  "archive_sha256": "63350e948d4c85e2af25f65f127890762eb657046ea5b64ff32a3760b81417d9",
+  "image_contents": "Archive inspection only; recorded Linux image hashes and replay are in linux-image-files.json and linux-smoke.json"
 }
