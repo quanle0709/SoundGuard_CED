@@ -5,20 +5,44 @@
       "sha256": "9b0d69bd7c31b408379f5520f2b67f3220f76c9074cab254cc12f817f05aa9e1"
     },
     {
+      "path": "mobile/deploy/Caddyfile",
+      "sha256": "af5abb36a11c8cca5efeda9eea342d83f4e0d7256142b84230b6d9f82b52166d"
+    },
+    {
+      "path": "mobile/deploy/compose.yaml",
+      "sha256": "812f6eac310e5dfa9f1a4859dc345aee9118f1c6d1dde4b2e1e8d7d667bdbd24"
+    },
+    {
       "path": "mobile/deploy/Dockerfile",
-      "sha256": "0a4fc272a57a69e586ac78649d481e59ca430c5c46d35fe38dabeddd5ad788e7"
+      "sha256": "6ae1baee8ddbf9b614b5273cb4c2f99425b881cc1297eb5515b6c94149b489d9"
     },
     {
       "path": "mobile/deploy/Dockerfile.dockerignore",
       "sha256": "f602f2c809b18a7ad41e42b39030423e6458d1d5bb6009f97d3097035260ee52"
     },
     {
+      "path": "mobile/deploy/env.example",
+      "sha256": "9692bf21ebad83f39b0e5c05301c3f6ff8a46d0d90d97418b913a6d2517a3c4b"
+    },
+    {
       "path": "mobile/deploy/requirements.lock",
       "sha256": "9bcf27fa9cd070cfb2c2304f371d093d9133833cff716d684da315f153f7870c"
     },
     {
+      "path": "mobile/docker_smoke.py",
+      "sha256": "e00311b517333216f2732cb79f502636f3eb4ded9f2e8d4e711eda7705d5a65d"
+    },
+    {
+      "path": "mobile/package_server.py",
+      "sha256": "29ce8e1607962f4da6e3b51daa38a939918b780393fb54a6b17892a0b58648e6"
+    },
+    {
       "path": "mobile/provision.py",
       "sha256": "29f3518ce81b88881d51ccc8d3e72bd1ad326c873a3fcdabcd85c9f9d79a98a6"
+    },
+    {
+      "path": "mobile/README.md",
+      "sha256": "da5c2739f1bf4982c2a74a39f44108bfcaf78884471f18a90e0bcf7283d36846"
     },
     {
       "path": "mobile/replay.py",
@@ -205,6 +229,6 @@
       "sha256": "a73e2869bb3f90627d7b7b4dc847fe865881f312c47a0c2a15d6b10a226da1e2"
     }
   ],
-  "archive_sha256": "cc6c42405248d574483ba6b59331b99fa353e6a55cb173cfd9053ecd44edd006",
+  "archive_sha256": "2688780f45bc490e52e7655478b01d63176269b8fb0ee443b1daf72eedb530b4",
   "image_contents": "pending Linux build"
 }

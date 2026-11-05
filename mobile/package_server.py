@@ -7,7 +7,9 @@ import tarfile
 def files(root):
     patterns=("soundguard/**/*.py","personalization/*.py","personalization/default_profile.json",
               "mobile/__init__.py","mobile/server/*.py","mobile/replay.py","mobile/provision.py",
-              "mobile/deploy/requirements.lock","mobile/deploy/Dockerfile","mobile/deploy/Dockerfile.dockerignore")
+              "mobile/package_server.py","mobile/docker_smoke.py","mobile/README.md",
+              "mobile/deploy/requirements.lock","mobile/deploy/Dockerfile","mobile/deploy/Dockerfile.dockerignore",
+              "mobile/deploy/compose.yaml","mobile/deploy/Caddyfile","mobile/deploy/env.example")
     return sorted({p for pattern in patterns for p in root.glob(pattern) if p.is_file()})
 
 def main():

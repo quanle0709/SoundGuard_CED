@@ -123,6 +123,37 @@ Bytes câu thử do backend encode bằng codec SG. `R:id` chỉ báo display() 
 
 ## 3. VPS/Linux, WSS và tắt laptop
 
+### Thử Docker/Linux cục bộ trước khi thuê VPS
+
+Máy hiện tại chưa có Docker/WSL tại lần kiểm tra 05/11. Script dưới đây đã chuẩn bị;
+**chưa có kết quả chạy Linux**. Cần WSL2 + Ubuntu và Docker Engine hoạt động trước.
+Distro/VHD, Docker layers và swap phải đặt trên D: vì ổ C gần đầy. Máy chỉ có
+khoảng 8 GB RAM tổng; smoke dùng 2 CPU/3 GB, không đại diện VPS 4 vCPU/8 GB.
+Không dùng cổng 8766 đang phục vụ Samsung; smoke mở riêng localhost:18766.
+
+Trong Ubuntu/WSL, tại worktree trên D: (Docker context phải là local Linux):
+
+```sh
+cd /mnt/d/AI_Projects/SoundGuard_CED/tmp/hearvis-mobile
+python3 -m mobile.docker_smoke \
+  /mnt/d/AI_Projects/SoundGuard_CED/benchmark_data/external/esc50/audio/1-30226-A-0.wav \
+  --models "$PWD/mobile/deploy/models" --provision --seconds 30
+```
+
+Script build từ archive allowlist, provision/verify model, chạy container non-root
+với root filesystem read-only, chờ `/health.ready`, phát WAV test qua WebSocket
+trong Linux bằng dependency của image, kiểm SG/CRC, nhãn CED và số frame mất.
+Token riêng chỉ dùng cho smoke, Google tắt; file WAV chỉ mount read-only, không
+đưa vào image. Container tự dừng sau test, image/model cache giữ để chạy lại.
+Kết quả nằm ở `mobile/local-data/linux-smoke-*/result.json`; chỉ có `passed: true`
+sau khi mọi kiểm tra thực sự đạt. Bỏ `--provision` khi model đã có manifest hợp lệ.
+
+Hướng dẫn chính thức: [cài WSL](https://learn.microsoft.com/en-us/windows/wsl/install),
+[chọn vị trí distro](https://learn.microsoft.com/en-us/windows/wsl/basic-commands),
+[Docker Engine trên Ubuntu](https://docs.docker.com/engine/install/ubuntu/).
+
+### Triển khai VPS sau khi nghiệm thu Linux
+
 Chuẩn bị VPS Linux x86_64, Docker Engine + Compose, DNS A/AAAA của domain trỏ đúng IP,
 mở TCP80/443 (UDP443 tùy chọn), giữ 8766 nội bộ. 4vCPU/8GB là cấu hình **cần benchmark**.
 Không triển khai tài khoản hoặc mua VPS trong lần làm này.

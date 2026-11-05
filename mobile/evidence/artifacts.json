@@ -68,8 +68,8 @@
     },
     {
       "path": "mobile/artifacts/server-context.tar.gz",
-      "bytes": 126667,
-      "sha256": "cc6c42405248d574483ba6b59331b99fa353e6a55cb173cfd9053ecd44edd006"
+      "bytes": 138933,
+      "sha256": "2688780f45bc490e52e7655478b01d63176269b8fb0ee443b1daf72eedb530b4"
     },
     {
       "path": "mobile/artifacts/usb-baseline/boot_app0.bin",

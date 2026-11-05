@@ -12,7 +12,7 @@ COPY mobile/server /app/mobile/server
 COPY mobile/replay.py mobile/provision.py /app/mobile/
 RUN useradd --uid 10001 --create-home app && mkdir /data /models && chown app:app /data /models
 USER 10001:10001
-ENV HEARVIS_HOST=0.0.0.0 HEARVIS_DATA=/data HF_HOME=/models/hf HF_MODULES_CACHE=/tmp/hf-modules HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HEARVIS_ALLOW_GOOGLE=0 OMP_NUM_THREADS=2
+ENV HEARVIS_HOST=0.0.0.0 HEARVIS_DATA=/data HF_HOME=/models/hf HF_MODULES_CACHE=/tmp/hf-modules HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HEARVIS_ALLOW_GOOGLE=0 OMP_NUM_THREADS=2 NUMBA_CACHE_DIR=/tmp/numba XDG_CACHE_HOME=/tmp/cache
 EXPOSE 8766
 HEALTHCHECK --interval=30s --timeout=3s --start-period=120s CMD python -c "import json,os,urllib.request; r=urllib.request.Request('http://127.0.0.1:8766/health',headers={'Authorization':'Bearer '+os.environ['HEARVIS_TOKEN']}); assert json.load(urllib.request.urlopen(r,timeout=2))['ready']"
 CMD ["python", "-m", "mobile.server"]
