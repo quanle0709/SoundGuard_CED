@@ -8,6 +8,8 @@ class HUDProtocolParser {
  public:
   explicit HUDProtocolParser(SoundGuardHUD& hud) : hud_(hud) {}
   void poll(Stream& input, Print* benchmarkOutput = nullptr);
+  // Explicit input-owner boundary; never join USB/BLE or reconnect fragments.
+  void resetInput() { reset(); }
 
  private:
   static constexpr uint16_t kMaxPayload = 1024;

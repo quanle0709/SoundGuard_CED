@@ -1,0 +1,135 @@
+{
+  "base_sha": "8f0646d7e487abe89087be4b347f29233c72aa55",
+  "board": "esp32-c3-devkitm-1, 4MB, OLED64x32 SDA4/SCL5 0x3C",
+  "flash_performed": false,
+  "usb_existing": "Copied from original on-disk Aug23 build, NOT flash readback",
+  "build_usage": {
+    "usb_restore": {
+      "ram": 14952,
+      "flash": 290888
+    },
+    "esp32c3_ble": {
+      "ram": 25868,
+      "flash": 564266
+    }
+  },
+  "source_sha256": {
+    "firmware/src/hud.cpp": "356349b6152da05b611aaf707e90dfdd8e84a1f8d69ebe865ec19dcfa468decb",
+    "firmware/src/hud.h": "c0894bfb0ed273a2a55bb32fd5cfed19b7a97ead6b0687ba82bb8c1e895137c4",
+    "firmware/src/main.cpp": "e6aa1da0344dc3f4b2dbbb9d6cd9ff863291ea164aec12cff6d7397ad409d86e",
+    "firmware/src/mobile_ble.cpp": "938fa1972707ddd84304a0871684dba1432f693c1fdb50c7a0c841efc7f5ff6b",
+    "firmware/src/mobile_ble.h": "9efb5b20f47038d54286b331389262e13500a642a53d5bbf05df8a9d3c1a2bee",
+    "firmware/src/protocol.cpp": "39d30519c89c3b6993c3b524470923d956cb98b5f399648a96d67540bbcfd295",
+    "firmware/src/protocol.h": "aa94748962e6e40f1df60dc94c6daec51a992a9f7d09f26081a444563c07c126",
+    "mobile/android/app/src/debug/AndroidManifest.xml": "15035f7ac07c6f660a41e40e53a73385c109b53def008724a1bb0cc61cd80cd9",
+    "mobile/android/app/src/main/AndroidManifest.xml": "405ca8063a45b33ebb2c92a81b11dc43bcab720d5abc0f0aba8d265112f7d911",
+    "mobile/android/app/src/main/java/org/hearvis/mobile/BleHud.kt": "edb57f1eb91448b81a70e5f59056ec0a1362a8f7fa581fbe5abb06cb1fcca83c",
+    "mobile/android/app/src/main/java/org/hearvis/mobile/EnrollmentDialog.kt": "de15ae02905195efa6f9a3b0075f1b0011bc4f15349c359108550c82112b7766",
+    "mobile/android/app/src/main/java/org/hearvis/mobile/LiveClient.kt": "abda021052b241014cb4823ec6e53491c38964895be3391d747b183f0cc1fec1",
+    "mobile/android/app/src/main/java/org/hearvis/mobile/MainActivity.kt": "3a91d19d0f787a382360965d7c9e7ae2852dc11645729c612072c10c7188978e",
+    "mobile/android/app/src/main/java/org/hearvis/mobile/TokenStore.kt": "7f6e6ece8450f12c3bcb5f37f1aca4ede007f422ea4d654ee578da313f60d5d6",
+    "mobile/android/app/src/main/java/org/hearvis/mobile/Wire.kt": "263d85d1855e40c64ace2d06cd96f9dc63b9df77de6f7deb9d70bb1fdb044dae",
+    "mobile/android/app/src/test/java/org/hearvis/mobile/WireTest.kt": "7a73b0258500f3e3b9fbdb35795a84385beb4b9fd5a088b2c24e201e518b3af5",
+    "mobile/server/__init__.py": "d57752d8df2fcfd3bfa617c3d30a65d773ec31d46f339e6293c71c3b53ed9da5",
+    "mobile/server/__main__.py": "2f2c6c2b8160c9b5775fc41cd1a019ca4d010b34e3a13083540b4d9461e52c46",
+    "mobile/server/app.py": "e65ffbbd0e3122d15891c206223925b6f3de2730a063133f6f89c4d0f5c17de3",
+    "mobile/server/contract.py": "086f38183b2fb1a06b12257f5253d338fb0fe9d02b2f6da44196b70c4274895f",
+    "mobile/server/embedding.py": "abfb957022de21866a80c7f406c76f86d79c33b082aeb1595f92ec92c7acb2f6",
+    "mobile/server/enrollment.py": "bef244cef40a5183b1ccc84632d1fa1574468a1a09291cf3ae2b7606cd86f93e",
+    "mobile/server/personalized.py": "c480e780b4a701d3152f5167c83e0f0a7b114e0b33dfc0084580322e02b14cff",
+    "mobile/server/profiles.py": "ab4794f45f69f5875d96cf1b11ca54422bc25598785c3e9c88b633cf244d2146",
+    "mobile/server/runtime.py": "8318abf262eb881984dea14a8db27acf6a839e0456b32cbf27beada618d3ed35"
+  },
+  "files": [
+    {
+      "path": "mobile/artifacts/esp32c3_ble/boot_app0.bin",
+      "bytes": 8192,
+      "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+    },
+    {
+      "path": "mobile/artifacts/esp32c3_ble/bootloader.bin",
+      "bytes": 13248,
+      "sha256": "30d47ab1f344cfa69f6b2f718ffa72fc7baea6db047eaabefea162db29e6821c"
+    },
+    {
+      "path": "mobile/artifacts/esp32c3_ble/firmware.bin",
+      "bytes": 594928,
+      "sha256": "499bc6d01a12a82ed25d612c88c37febc6b3bc7d52f3f233de699e7828052f19"
+    },
+    {
+      "path": "mobile/artifacts/esp32c3_ble/partitions.bin",
+      "bytes": 3072,
+      "sha256": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1"
+    },
+    {
+      "path": "mobile/artifacts/HearVis-debug.apk",
+      "bytes": 1453927,
+      "sha256": "74b56ccf162cd9b49bdf37c84a34767db83adf1375255a36fcbb362358aca5a3"
+    },
+    {
+      "path": "mobile/artifacts/server-context.tar.gz",
+      "bytes": 126667,
+      "sha256": "cc6c42405248d574483ba6b59331b99fa353e6a55cb173cfd9053ecd44edd006"
+    },
+    {
+      "path": "mobile/artifacts/usb-baseline/boot_app0.bin",
+      "bytes": 8192,
+      "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+    },
+    {
+      "path": "mobile/artifacts/usb-baseline/bootloader.bin",
+      "bytes": 13248,
+      "sha256": "30d47ab1f344cfa69f6b2f718ffa72fc7baea6db047eaabefea162db29e6821c"
+    },
+    {
+      "path": "mobile/artifacts/usb-baseline/firmware.bin",
+      "bytes": 310464,
+      "sha256": "72c2074172febe7070666c26a105882872c8af1eb959084354e930877e74e4ed"
+    },
+    {
+      "path": "mobile/artifacts/usb-baseline/partitions.bin",
+      "bytes": 3072,
+      "sha256": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1"
+    },
+    {
+      "path": "mobile/artifacts/usb-existing/boot_app0.bin",
+      "bytes": 8192,
+      "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+    },
+    {
+      "path": "mobile/artifacts/usb-existing/bootloader.bin",
+      "bytes": 13248,
+      "sha256": "30d47ab1f344cfa69f6b2f718ffa72fc7baea6db047eaabefea162db29e6821c"
+    },
+    {
+      "path": "mobile/artifacts/usb-existing/firmware.bin",
+      "bytes": 310448,
+      "sha256": "7a069f760b1162b4df559a720de95134f4cfa6b3ce2226e8a941032811dc7559"
+    },
+    {
+      "path": "mobile/artifacts/usb-existing/partitions.bin",
+      "bytes": 3072,
+      "sha256": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1"
+    },
+    {
+      "path": "mobile/artifacts/usb_restore/boot_app0.bin",
+      "bytes": 8192,
+      "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+    },
+    {
+      "path": "mobile/artifacts/usb_restore/bootloader.bin",
+      "bytes": 13248,
+      "sha256": "30d47ab1f344cfa69f6b2f718ffa72fc7baea6db047eaabefea162db29e6821c"
+    },
+    {
+      "path": "mobile/artifacts/usb_restore/firmware.bin",
+      "bytes": 310448,
+      "sha256": "bb4496c9fe4705a6617cffd8171a77f44e26cd8a2338b0b7c1eaa13b8880726a"
+    },
+    {
+      "path": "mobile/artifacts/usb_restore/partitions.bin",
+      "bytes": 3072,
+      "sha256": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1"
+    }
+  ]
+}

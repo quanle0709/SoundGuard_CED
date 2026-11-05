@@ -6,6 +6,7 @@
 
 #include "hud.h"
 #include "protocol.h"
+#include "mobile_ble.h"
 
 #ifndef HUD_OLED_ADDRESS
 #define HUD_OLED_ADDRESS 0x3C
@@ -35,10 +36,19 @@ void setup() {
     while (true) delay(1000);
   }
   hud.begin();
+#ifdef HEARVIS_BLE
+  mobileBegin(hud, protocol);
+#endif
 }
 
 void loop() {
+#ifdef HEARVIS_BLE
+  mobilePoll();
+  if (!mobileOwnsDisplay()) protocol.poll(Serial, &Serial);
+  else while (Serial.available()) Serial.read();
+#else
   protocol.poll(Serial, &Serial);
+#endif
   hud.update();
   delay(1);
 }
