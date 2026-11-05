@@ -1,0 +1,119 @@
+{
+  "scope": "public fixture enrollment, real EfficientAT; voice preload only; not a user accuracy study",
+  "sound_cold_seconds": 22.296999999991385,
+  "voice_preload": {
+    "model": "WeSpeaker ECAPA-TDNN512-LM",
+    "revision": "a2f3dcb1c8702caccc7a55ceb57f5e8d1842112b",
+    "sha256": "d71b85d9b48058ef68004f04f1b78acebefb9dfcf542e19b976a12a5ad1f10b0",
+    "source": "hf://Wespeaker/wespeaker-ecapa-tdnn512-LM/voxceleb_ECAPA512_LM.onnx",
+    "preprocessing": "wespeaker-kaldi-fbank80-cmn-16k-v1",
+    "sample_rate_hz": 16000,
+    "load_seconds": 0.7393085999938194,
+    "inference_seconds": 4.24305629999435,
+    "cpu_seconds": 2.59375,
+    "worker_rss_bytes": 420151296,
+    "worker_peak_rss_bytes": 420151296,
+    "preprocessing_warm": true
+  },
+  "prototype_model": "EfficientAT mn10_as",
+  "snapshot_revision": 1,
+  "threshold_unchanged": 0.72,
+  "results": [
+    {
+      "fixture": "1-30226-A-0.wav",
+      "id": "3760695b-1184-43e7-8ee9-14e89ab872ee",
+      "display_name": "PUBLIC DOG FIXTURE",
+      "score": 0.7541795969009399,
+      "threshold": 0.72,
+      "margin_required": 0.08,
+      "priority": 3,
+      "label": "PUBLIC DOG FIXTURE",
+      "accepted": true,
+      "reason": "accepted",
+      "runner_up_score": null,
+      "margin": 1.0,
+      "ranked": [
+        {
+          "id": "3760695b-1184-43e7-8ee9-14e89ab872ee",
+          "display_name": "PUBLIC DOG FIXTURE",
+          "score": 0.7541795969009399,
+          "threshold": 0.72,
+          "margin_required": 0.08,
+          "priority": 3
+        }
+      ],
+      "quality": {
+        "duration_seconds": 5.0,
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "rms": 0.0365523,
+        "peak": 0.4415588,
+        "clipping_ratio": 0.0,
+        "speech_ratio": null,
+        "sha256": "d5320bc4d095db4979cde6131a527fa3bf5fd03f5021c510f2fff500b2b8529a",
+        "quality": "valid"
+      },
+      "model": {
+        "model": "EfficientAT mn10_as",
+        "revision": "a425fdce92572e602a1d5634799bd9f1f2efa806",
+        "sha256": "0bd7dc2443af498c289a2e739f02ebb515d6aa3fd3ab9db539c86123ae368a4e",
+        "source": "https://github.com/fschmid56/EfficientAT/releases/download/v0.0.1/mn10_as_mAP_471.pt",
+        "preprocessing": "efficientat-32k-mel128-win800-hop320-v1",
+        "sample_rate_hz": 32000,
+        "load_seconds": 6.347404999993159,
+        "inference_seconds": 0.041664699994726107,
+        "cpu_seconds": 0.125,
+        "worker_rss_bytes": 535994368,
+        "worker_peak_rss_bytes": 584712192
+      }
+    },
+    {
+      "fixture": "1-100210-A-36.wav",
+      "id": "3760695b-1184-43e7-8ee9-14e89ab872ee",
+      "display_name": "PUBLIC DOG FIXTURE",
+      "score": 0.4881192743778229,
+      "threshold": 0.72,
+      "margin_required": 0.08,
+      "priority": 3,
+      "label": "UNKNOWN",
+      "accepted": false,
+      "reason": "below_threshold",
+      "runner_up_score": null,
+      "margin": 1.0,
+      "ranked": [
+        {
+          "id": "3760695b-1184-43e7-8ee9-14e89ab872ee",
+          "display_name": "PUBLIC DOG FIXTURE",
+          "score": 0.4881192743778229,
+          "threshold": 0.72,
+          "margin_required": 0.08,
+          "priority": 3
+        }
+      ],
+      "quality": {
+        "duration_seconds": 5.0,
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "rms": 0.2720404,
+        "peak": 1.0,
+        "clipping_ratio": 3.75e-05,
+        "speech_ratio": null,
+        "sha256": "808517771fa282dd614a904814f0e5cbe2abc4f41ce27a68e295297571389c8e",
+        "quality": "valid"
+      },
+      "model": {
+        "model": "EfficientAT mn10_as",
+        "revision": "a425fdce92572e602a1d5634799bd9f1f2efa806",
+        "sha256": "0bd7dc2443af498c289a2e739f02ebb515d6aa3fd3ab9db539c86123ae368a4e",
+        "source": "https://github.com/fschmid56/EfficientAT/releases/download/v0.0.1/mn10_as_mAP_471.pt",
+        "preprocessing": "efficientat-32k-mel128-win800-hop320-v1",
+        "sample_rate_hz": 32000,
+        "load_seconds": 6.347404999993159,
+        "inference_seconds": 0.03821149999566842,
+        "cpu_seconds": 0.171875,
+        "worker_rss_bytes": 535994368,
+        "worker_peak_rss_bytes": 584712192
+      }
+    }
+  ]
+}

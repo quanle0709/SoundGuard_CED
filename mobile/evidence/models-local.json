@@ -1,0 +1,83 @@
+{
+  "ced_revision": "ace276d29dd0bb3f3517b0fa8cf300738c409019",
+  "ced_snapshot_read_only": "C:\\Users\\HP\\.cache\\huggingface\\hub\\models--mispeech--ced-tiny\\snapshots\\ace276d29dd0bb3f3517b0fa8cf300738c409019",
+  "packages_reference_windows": {
+    "torch": "2.13.0",
+    "torchaudio": "2.11.0",
+    "transformers": "5.14.1",
+    "silero-vad": "6.2.1",
+    "librosa": "0.11.0",
+    "numpy": "2.4.6",
+    "tensorflow": "2.21.0",
+    "SpeechRecognition": "3.17.0",
+    "starlette": "0.52.1",
+    "uvicorn": "0.40.0"
+  },
+  "assets": [
+    {
+      "component": "ced",
+      "relative": "config.json",
+      "sha256": "3a060c57c28b8138cf66bbab2c0dcab79f07c871b600f52a06f2652bf3cad2bd"
+    },
+    {
+      "component": "ced",
+      "relative": "configuration_ced.py",
+      "sha256": "147ac3602c1b35c3309d68575e3f19eb22cc2afe088897397991613e68a82a64"
+    },
+    {
+      "component": "ced",
+      "relative": "feature_extraction_ced.py",
+      "sha256": "d2eff0a8cbc563196f8ccef4180d9e9299d643bfee087a545e97e9c4a9e64cb4"
+    },
+    {
+      "component": "ced",
+      "relative": "model.safetensors",
+      "sha256": "0e086f0cd62814c6def89001f3f25193f75955696f6975ef6800af31d00d6dd7"
+    },
+    {
+      "component": "ced",
+      "relative": "modeling_ced.py",
+      "sha256": "c8a8e8b865e4e3dcebffefb40215d6778bfa380ecea388f11806e33521a29327"
+    },
+    {
+      "component": "ced",
+      "relative": "preprocessor_config.json",
+      "sha256": "668fbf4f00f9e3915de04fc07a621434ef1746b933662840623a9701291ca55a"
+    },
+    {
+      "component": "silero",
+      "relative": "silero_vad.jit",
+      "sha256": "e1122837f4154c511485fe0b9c64455f7b929c96fbb8d79fbdb336383ebd3720"
+    },
+    {
+      "component": "silero",
+      "relative": "silero_vad.onnx",
+      "sha256": "1a153a22f4509e292a94e67d6f9b85e8deb25b4988682b7e174c65279d8788e3"
+    },
+    {
+      "component": "silero",
+      "relative": "silero_vad_16k_op15.onnx",
+      "sha256": "7ed98ddbad84ccac4cd0aeb3099049280713df825c610a8ed34543318f1b2c49"
+    },
+    {
+      "component": "silero",
+      "relative": "silero_vad_half.onnx",
+      "sha256": "1e0b195ad4806595ef4466f419d16fca7e4afcfc6669b8c0b5f76ea87547c769"
+    },
+    {
+      "component": "silero",
+      "relative": "silero_vad_op18_ifless.onnx",
+      "sha256": "7671cd04b004e9076da0d4a7b1a5aec36adf161c39230c1cb94a4fd5db6bbd28"
+    },
+    {
+      "component": "dtln",
+      "relative": "model_1.tflite",
+      "sha256": "91281a38e80fe9fd330e28eda7e16fe4e483ee5199a3e687a099939013c25de0"
+    },
+    {
+      "component": "dtln",
+      "relative": "model_2.tflite",
+      "sha256": "7ae37ec802862d8a65b5cdabfbcbbe22caaf7cd39e79adf574d15837d1520830"
+    }
+  ]
+}
