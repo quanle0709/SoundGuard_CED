@@ -1,0 +1,15 @@
+**
+!soundguard/
+!soundguard/**/*.py
+!personalization/
+!personalization/*.py
+!personalization/default_profile.json
+!mobile/
+!mobile/__init__.py
+!mobile/server/
+!mobile/server/*.py
+!mobile/replay.py
+!mobile/provision.py
+!mobile/deploy/
+!mobile/deploy/requirements.lock
+!mobile/deploy/Dockerfile

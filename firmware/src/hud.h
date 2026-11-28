@@ -24,6 +24,9 @@ class SoundGuardHUD {
   void setAlertState(const String& value);
   void setAlert(const String& value);
   void setStatus(const String& value);
+#ifdef HEARVIS_BLE
+  void setPairingPin(uint32_t pin);
+#endif
   bool synchronizeClock(const String& value);
   void update();
   void render();
@@ -37,6 +40,9 @@ class SoundGuardHUD {
   uint32_t benchmarkMaxDisplayMicros() const { return maxDisplayMicros_; }
 
  private:
+#ifdef HEARVIS_BLE
+  uint32_t pairingPin_ = 0;
+#endif
   enum class Screen { Home, Subtitle, Alert };
 
 #ifndef HUD_OLED_WIDTH

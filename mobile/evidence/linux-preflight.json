@@ -1,0 +1,34 @@
+{
+  "initial_preflight": {
+    "checked_at": "2026-11-05T19:50:31.912678+07:00",
+    "docker_cli_found": false,
+    "wsl_status": "Windows Subsystem for Linux is not installed",
+    "host_ram_bytes": 8242298880,
+    "last_c_free_bytes": 52953088,
+    "last_d_free_bytes": 32269430784,
+    "linux_image_built": false,
+    "linux_model_ready_verified": false,
+    "linux_websocket_replay_verified": false,
+    "windows_demo_port_unchanged": 8766,
+    "planned_linux_smoke_port": 18766,
+    "user_plan": "Free at least 5 GB on C; use WSL2 and Docker data on D",
+    "completed": [
+      "Fixed missing Compose/Caddy/env.example in packaged context",
+      "Prepared local Linux Docker smoke runner",
+      "Two packaging regression tests passed"
+    ],
+    "next_action": "After C space is available, install WSL2/Ubuntu on D with administrator access; restart Windows only when user is ready; then install Docker Engine and run smoke"
+  },
+  "completed_at": "2026-11-05T20:28:23+07:00",
+  "linux_image_built": true,
+  "linux_model_ready_verified": true,
+  "linux_websocket_replay_verified": true,
+  "wsl_version": "3.0.3",
+  "distro": "Ubuntu-24.04",
+  "docker_version": "29.9.3",
+  "distro_data_location": "D:\\AI_Projects\\SoundGuard_CED\\tmp\\hearvis-mobile\\mobile\\toolchain\\wsl-ubuntu",
+  "restart_required": false,
+  "windows_demo_port": 8766,
+  "evidence": "linux-smoke.json",
+  "next_action": "VPS/domain and WSS/4G acceptance"
+}

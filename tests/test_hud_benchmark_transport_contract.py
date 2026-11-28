@@ -43,4 +43,11 @@ def test_parser_diagnostics_do_not_relax_crc_gate():
 def test_display_timing_wrapper_keeps_synchronous_oled_commit():
     assert "void SoundGuardHUD::commitDisplay()" in HUD
     assert "display_.display();" in HUD
-    assert HUD.count("commitDisplay();") == 3
+    # Screen count can grow (e.g. the BLE pairing PIN overlay), but no screen
+    # may bypass the common synchronous timing/commit wrapper.
+    assert HUD.count("display_.display();") == 1
+    for name in ("renderHomeScreen", "renderSubtitleScreen", "renderAlertScreen"):
+        body = HUD.split(f"void SoundGuardHUD::{name}()", 1)[1].split(
+            "\nvoid SoundGuardHUD::", 1
+        )[0]
+        assert "commitDisplay();" in body

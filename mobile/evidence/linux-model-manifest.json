@@ -1,0 +1,63 @@
+{
+  "ced_revision": "ace276d29dd0bb3f3517b0fa8cf300738c409019",
+  "label_repository": "topel/ConvNeXt-Tiny-AT",
+  "label_revision": "e3eaf4c49769f034942da9062d0fee436657560b",
+  "files": [
+    {
+      "path": "hf/hub/models--mispeech--ced-tiny/snapshots/ace276d29dd0bb3f3517b0fa8cf300738c409019/.gitattributes",
+      "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361"
+    },
+    {
+      "path": "hf/hub/models--mispeech--ced-tiny/snapshots/ace276d29dd0bb3f3517b0fa8cf300738c409019/README.md",
+      "sha256": "a9775d7177ed3c12a1b836aa8d544c485dd37c694f49f4fdb2f5c85255fef7f6"
+    },
+    {
+      "path": "hf/hub/models--mispeech--ced-tiny/snapshots/ace276d29dd0bb3f3517b0fa8cf300738c409019/config.json",
+      "sha256": "3a060c57c28b8138cf66bbab2c0dcab79f07c871b600f52a06f2652bf3cad2bd"
+    },
+    {
+      "path": "hf/hub/models--mispeech--ced-tiny/snapshots/ace276d29dd0bb3f3517b0fa8cf300738c409019/configuration_ced.py",
+      "sha256": "147ac3602c1b35c3309d68575e3f19eb22cc2afe088897397991613e68a82a64"
+    },
+    {
+      "path": "hf/hub/models--mispeech--ced-tiny/snapshots/ace276d29dd0bb3f3517b0fa8cf300738c409019/feature_extraction_ced.py",
+      "sha256": "d2eff0a8cbc563196f8ccef4180d9e9299d643bfee087a545e97e9c4a9e64cb4"
+    },
+    {
+      "path": "hf/hub/models--mispeech--ced-tiny/snapshots/ace276d29dd0bb3f3517b0fa8cf300738c409019/model.onnx",
+      "sha256": "3890f227660be71886ff48633d11a731993e0206db8a486781412c28a0873435"
+    },
+    {
+      "path": "hf/hub/models--mispeech--ced-tiny/snapshots/ace276d29dd0bb3f3517b0fa8cf300738c409019/model.safetensors",
+      "sha256": "0e086f0cd62814c6def89001f3f25193f75955696f6975ef6800af31d00d6dd7"
+    },
+    {
+      "path": "hf/hub/models--mispeech--ced-tiny/snapshots/ace276d29dd0bb3f3517b0fa8cf300738c409019/modeling_ced.py",
+      "sha256": "c8a8e8b865e4e3dcebffefb40215d6778bfa380ecea388f11806e33521a29327"
+    },
+    {
+      "path": "hf/hub/models--mispeech--ced-tiny/snapshots/ace276d29dd0bb3f3517b0fa8cf300738c409019/preprocessor_config.json",
+      "sha256": "668fbf4f00f9e3915de04fc07a621434ef1746b933662840623a9701291ca55a"
+    },
+    {
+      "path": "hf/hub/models--topel--ConvNeXt-Tiny-AT/snapshots/e3eaf4c49769f034942da9062d0fee436657560b/class_labels_indices.csv",
+      "sha256": "cdd1049833c4b86127c2773ac0d14a2754b6a6d0d1798002ed5c66e699708429"
+    },
+    {
+      "path": "hf/hub/models--topel--ConvNeXt-Tiny-AT/refs/main",
+      "sha256": "e2c7fa789c87802561be3674adf2dd8df908ec5ee4a8bfe3f8ceb4459cf911c9"
+    },
+    {
+      "path": "hf/hub/version.txt",
+      "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+    }
+  ],
+  "silero_wheel_assets": {
+    "silero_vad_half.onnx": "1e0b195ad4806595ef4466f419d16fca7e4afcfc6669b8c0b5f76ea87547c769",
+    "silero_vad.onnx": "1a153a22f4509e292a94e67d6f9b85e8deb25b4988682b7e174c65279d8788e3",
+    "silero_vad_16k_op15.onnx": "7ed98ddbad84ccac4cd0aeb3099049280713df825c610a8ed34543318f1b2c49",
+    "silero_vad.jit": "e1122837f4154c511485fe0b9c64455f7b929c96fbb8d79fbdb336383ebd3720",
+    "silero_vad_op18_ifless.onnx": "7671cd04b004e9076da0d4a7b1a5aec36adf161c39230c1cb94a4fd5db6bbd28"
+  },
+  "optional": "DTLN/WeSpeaker/EfficientAT are separate reviewed mounts; not downloaded here"
+}

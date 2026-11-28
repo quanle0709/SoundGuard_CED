@@ -1,4 +1,5 @@
 from pathlib import Path
+import os
 import time
 
 import numpy as np
@@ -12,7 +13,7 @@ BLOCK_LENGTH = 512
 BLOCK_SHIFT = 128
 
 PROJECT_DIR = REPOSITORY_ROOT
-MODEL_DIR = PROJECT_DIR / "external" / "DTLN-master" / "pretrained_model"
+MODEL_DIR = Path(os.environ.get("HEARVIS_DTLN_DIR", "")) if os.environ.get("HEARVIS_DTLN_DIR") else PROJECT_DIR / "external" / "DTLN-master" / "pretrained_model"
 MODEL_1_PATH = MODEL_DIR / "model_1.tflite"
 MODEL_2_PATH = MODEL_DIR / "model_2.tflite"
 
