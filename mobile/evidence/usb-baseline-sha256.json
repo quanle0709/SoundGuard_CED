@@ -1,0 +1,18 @@
+﻿[
+    {
+        "Path":  "D:\\AI_Projects\\SoundGuard_CED\\tmp\\hearvis-mobile\\mobile\\artifacts\\usb-baseline\\bootloader.bin",
+        "Hash":  "30D47AB1F344CFA69F6B2F718FFA72FC7BAEA6DB047EAABEFEA162DB29E6821C"
+    },
+    {
+        "Path":  "D:\\AI_Projects\\SoundGuard_CED\\tmp\\hearvis-mobile\\mobile\\artifacts\\usb-baseline\\boot_app0.bin",
+        "Hash":  "F94C5D786A7A8FAB06AC5D10E33BF37711A6697636DC037559EA19CC410A17F0"
+    },
+    {
+        "Path":  "D:\\AI_Projects\\SoundGuard_CED\\tmp\\hearvis-mobile\\mobile\\artifacts\\usb-baseline\\firmware.bin",
+        "Hash":  "72C2074172FEBE7070666C26A105882872C8AF1EB959084354E930877E74E4ED"
+    },
+    {
+        "Path":  "D:\\AI_Projects\\SoundGuard_CED\\tmp\\hearvis-mobile\\mobile\\artifacts\\usb-baseline\\partitions.bin",
+        "Hash":  "148B959CBFF1C38AA8E1D5C0BA9D612C54997B945E56A63F41223EEF650653A1"
+    }
+]

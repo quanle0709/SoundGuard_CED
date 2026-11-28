@@ -1,0 +1,117 @@
+{
+  "provenance": "Samsung A31 live mic, 2026-11-05, user-operated dog/horn playback and reported quiet. Model score snapshots only; no recordings or transcripts. Not an accuracy dataset.",
+  "cases": {
+    "dog": {
+      "source_wall_ms": 1793882075052,
+      "label": "Dog",
+      "confidence": 0.7011814713478088,
+      "top_predictions": [
+        {
+          "label": "Dog",
+          "score": 0.7011814713478088
+        },
+        {
+          "label": "Animal",
+          "score": 0.6953296661376953
+        },
+        {
+          "label": "Domestic animals, pets",
+          "score": 0.6805521845817566
+        },
+        {
+          "label": "Bow-wow",
+          "score": 0.5787982940673828
+        },
+        {
+          "label": "Bark",
+          "score": 0.5742365121841431
+        }
+      ],
+      "expected_hud": "DOG"
+    },
+    "horn": {
+      "source_wall_ms": 1793882200098,
+      "label": "Vehicle",
+      "confidence": 0.6336160898208618,
+      "top_predictions": [
+        {
+          "label": "Vehicle",
+          "score": 0.6336160898208618
+        },
+        {
+          "label": "Car",
+          "score": 0.5890633463859558
+        },
+        {
+          "label": "Vehicle horn, car horn, honking",
+          "score": 0.5792691111564636
+        },
+        {
+          "label": "Toot",
+          "score": 0.573887288570404
+        },
+        {
+          "label": "Outside, urban or manmade",
+          "score": 0.536538302898407
+        }
+      ],
+      "expected_hud": "HORN"
+    },
+    "quiet_animal": {
+      "source_wall_ms": 1793882100059,
+      "label": "Animal",
+      "confidence": 0.5324269533157349,
+      "top_predictions": [
+        {
+          "label": "Animal",
+          "score": 0.5324269533157349
+        },
+        {
+          "label": "Snort",
+          "score": 0.5321280360221863
+        },
+        {
+          "label": "Inside, small room",
+          "score": 0.5203291773796082
+        },
+        {
+          "label": "Drawer open or close",
+          "score": 0.5146400928497314
+        },
+        {
+          "label": "Dishes, pots, and pans",
+          "score": 0.5120535492897034
+        }
+      ],
+      "expected_hud": "ANIMAL"
+    },
+    "background_after_animal": {
+      "source_wall_ms": 1793882105020,
+      "label": "Vehicle",
+      "confidence": 0.541686475276947,
+      "top_predictions": [
+        {
+          "label": "Vehicle",
+          "score": 0.541686475276947
+        },
+        {
+          "label": "Cupboard open or close",
+          "score": 0.5257673859596252
+        },
+        {
+          "label": "Speech",
+          "score": 0.5166046619415283
+        },
+        {
+          "label": "Dishes, pots, and pans",
+          "score": 0.5163183808326721
+        },
+        {
+          "label": "Inside, small room",
+          "score": 0.5137913823127747
+        }
+      ],
+      "expected_hud": ""
+    }
+  }
+}

@@ -1,0 +1,18 @@
+metric,value,unit,denominator,context
+words_without,240,correct_items,600,30 paired participants
+sentences_without,100,correct_items,300,30 paired participants
+words_with,465,correct_items,600,30 paired participants
+sentences_with,225,correct_items,300,30 paired participants
+composite_without,36.666666666666664,percent,30,Equal weighting of word and sentence percentages
+composite_with,76.25,percent,30,Equal weighting of word and sentence percentages
+paired_gain,39.583333333333336,percentage_points,30,Equal weighting of word and sentence percentages
+paired_gain_ci95_lower,35.768988926810295,percentage_points,30,Equal weighting of word and sentence percentages
+paired_gain_ci95_upper,43.39767773985638,percentage_points,30,Equal weighting of word and sentence percentages
+comfort_mean,3.7333333333333334,rating_1_to_5,15,Survey respondents
+comfort_rated_4_or_5,10,respondents,15,Survey respondents
+text_clarity_mean,4.133333333333334,rating_1_to_5,15,Survey respondents
+text_clarity_rated_4_or_5,13,respondents,15,Survey respondents
+caption_speed_mean,3.533333333333333,rating_1_to_5,15,Survey respondents
+caption_speed_rated_4_or_5,8,respondents,15,Survey respondents
+label_clarity_mean,3.066666666666667,rating_1_to_5,15,Survey respondents
+label_clarity_rated_4_or_5,4,respondents,15,Survey respondents

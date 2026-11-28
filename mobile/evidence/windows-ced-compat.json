@@ -1,0 +1,57 @@
+{
+  "baseline": {
+    "label": "Animal",
+    "confidence": 0.6955667734146118,
+    "top_predictions": [
+      {
+        "label": "Animal",
+        "score": 0.6955667734146118
+      },
+      {
+        "label": "Dog",
+        "score": 0.6900398135185242
+      },
+      {
+        "label": "Domestic animals, pets",
+        "score": 0.6624101400375366
+      },
+      {
+        "label": "Bark",
+        "score": 0.6295174956321716
+      },
+      {
+        "label": "Bow-wow",
+        "score": 0.6040891408920288
+      }
+    ]
+  },
+  "linux_compat": {
+    "label": "Animal",
+    "confidence": 0.6955667734146118,
+    "top_predictions": [
+      {
+        "label": "Animal",
+        "score": 0.6955667734146118
+      },
+      {
+        "label": "Dog",
+        "score": 0.6900398135185242
+      },
+      {
+        "label": "Domestic animals, pets",
+        "score": 0.6624101400375366
+      },
+      {
+        "label": "Bark",
+        "score": 0.6295174956321716
+      },
+      {
+        "label": "Bow-wow",
+        "score": 0.6040891408920288
+      }
+    ]
+  },
+  "passed": true,
+  "max_score_delta": 0.0,
+  "fixture": "ESC-50/1-30226-A-0.wav"
+}

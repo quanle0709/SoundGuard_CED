@@ -1,0 +1,196 @@
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\AndroidManifest.xml:8: Warning: Attribute usesPermissionFlags is only used in API level 31 and higher (current min is 26) [UnusedAttribute]
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation"/>
+                                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedAttribute":
+   This check finds attributes set in XML files that were introduced in a
+   version newer than the oldest version targeted by your application (with
+   the minSdkVersion attribute).
+
+   This is not an error; the application will simply ignore the attribute.
+   However, if the attribute is important to the appearance or functionality
+   of your application, you should consider finding an alternative way to
+   achieve the same result with only available attributes, and then you can
+   optionally create a copy of the layout in a layout-vNN folder which will be
+   used on API NN or higher where you can take advantage of the newer
+   attribute.
+
+   Note: This check does not only apply to attributes. For example, some tags
+   can be unused too, such as the new <tag> element in layouts introduced in
+   API 21.
+
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\AndroidManifest.xml:12: Warning: The attribute android:allowBackup is deprecated from Android 12 and higher and may be removed in future versions. Consider adding the attribute android:dataExtractionRules specifying an @xml resource which configures cloud backups and device transfers on Android 12 and higher. [DataExtractionRules]
+    <application android:label="HearVis" android:allowBackup="false" android:usesCleartextTraffic="false" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+                                                              ~~~~~
+
+   Explanation for issues of type "DataExtractionRules":
+   Before Android 12, the attributes android:allowBackup and
+   android:fullBackupContent were used to configure all forms of backup,
+   including cloud backups, device-to-device transfers and adb backup.
+
+   In Android 12 and higher, these attributes have been deprecated and will
+   only apply to cloud backups. You should instead use the attribute
+   android:dataExtractionRules, specifying an @xml resource that configures
+   which files to back up, for cloud backups and for device-to-device
+   transfers, separately. If your minSdkVersion supports older versions,
+   you'll still want to specify an android:fullBackupContent resource if the
+   default behavior is not right for your app.
+
+   https://developer.android.com/about/versions/12/backup-restore#xml-changes
+   https://goo.gle/DataExtractionRules
+
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\AndroidManifest.xml:12: Warning: Should explicitly set android:icon, there is no default [MissingApplicationIcon]
+    <application android:label="HearVis" android:allowBackup="false" android:usesCleartextTraffic="false" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+     ~~~~~~~~~~~
+
+   Explanation for issues of type "MissingApplicationIcon":
+   You should set an icon for the application as whole because there is no
+   default. This attribute must be set as a reference to a drawable resource
+   containing the image (for example @drawable/icon).
+
+   https://developer.android.com/studio/publish/preparing#publishing-configure
+
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\EnrollmentDialog.kt:39: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        consent=CheckBox(activity).apply{text="Tôi có sự đồng ý để ghi và xử lý mẫu này trên server"};box.addView(consent)
+                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\EnrollmentDialog.kt:40: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        status=TextView(activity).apply{text="Âm: ít nhất 2 mẫu. Giọng: ít nhất 3 mẫu. Ghi 5 giây, nghe lại trước khi gửi. Test bằng lần ghi khác. Gate giữ nguyên; chưa chứng minh độ chính xác thực địa."};box.addView(status)
+                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\EnrollmentDialog.kt:41: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        fun button(label:String,action:()->Unit){box.addView(Button(activity).apply{text=label;setOnClickListener{try{action()}catch(_:Exception){status.text="Thao tác không thành công"}}})}
+                                                                                                                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\EnrollmentDialog.kt:43: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            val values=r.getJSONArray("profiles");status.text="Worker: ${r.optBoolean("available")} · "+r.optJSONObject("model")?.optString("status")
+                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\EnrollmentDialog.kt:43: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            val values=r.getJSONArray("profiles");status.text="Worker: ${r.optBoolean("available")} · "+r.optJSONObject("model")?.optString("status")
+                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\EnrollmentDialog.kt:43: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            val values=r.getJSONArray("profiles");status.text="Worker: ${r.optBoolean("available")} · "+r.optJSONObject("model")?.optString("status")
+                                                               ~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\EnrollmentDialog.kt:44: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            AlertDialog.Builder(activity).setTitle("Chọn hồ sơ").setItems(Array(values.length()){i->values.getJSONObject(i).getString("display_name")+" · "+values.getJSONObject(i).optInt("sample_count")+" mẫu"}){_,i->val p=values.getJSONObject(i);id=p.getString("id");name.setText(p.getString("display_name"));status.text="Đã chọn $id · enabled=${p.optBoolean("enabled")}"}.show()
+                                                                                                                                                                                                                                                                                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\EnrollmentDialog.kt:44: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            AlertDialog.Builder(activity).setTitle("Chọn hồ sơ").setItems(Array(values.length()){i->values.getJSONObject(i).getString("display_name")+" · "+values.getJSONObject(i).optInt("sample_count")+" mẫu"}){_,i->val p=values.getJSONObject(i);id=p.getString("id");name.setText(p.getString("display_name"));status.text="Đã chọn $id · enabled=${p.optBoolean("enabled")}"}.show()
+                                                                                                                                                                                                                                                                                                                                   ~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\EnrollmentDialog.kt:44: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            AlertDialog.Builder(activity).setTitle("Chọn hồ sơ").setItems(Array(values.length()){i->values.getJSONObject(i).getString("display_name")+" · "+values.getJSONObject(i).optInt("sample_count")+" mẫu"}){_,i->val p=values.getJSONObject(i);id=p.getString("id");name.setText(p.getString("display_name"));status.text="Đã chọn $id · enabled=${p.optBoolean("enabled")}"}.show()
+                                                                                                                                                                                                                                                                                                                                              ~~~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\EnrollmentDialog.kt:46: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        button("Tạo hồ sơ mới"){if(!consent.isChecked){status.text="Cần xác nhận đồng ý trước khi tạo"}else request("create",JSONObject().put("display_name",name.text.toString()).put("consent_acknowledged",true).put("priority",3).toString().toByteArray()){r->id=r.getJSONObject("result").getString("id");status.text="Đã tạo; ghi các mẫu khác nhau"}}
+                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\EnrollmentDialog.kt:46: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        button("Tạo hồ sơ mới"){if(!consent.isChecked){status.text="Cần xác nhận đồng ý trước khi tạo"}else request("create",JSONObject().put("display_name",name.text.toString()).put("consent_acknowledged",true).put("priority",3).toString().toByteArray()){r->id=r.getJSONObject("result").getString("id");status.text="Đã tạo; ghi các mẫu khác nhau"}}
+                                                                                                                                                                                                                                                                                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\EnrollmentDialog.kt:50: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        button("Gửi mẫu đã nghe"){if(!consent.isChecked || id==null || wav==null){status.text="Chọn hồ sơ, đồng ý và ghi mẫu trước"}else request("sample",wav){r->status.text="Chất lượng: "+r.getJSONObject("result").optString("quality")+"; ghi tiếp mẫu khác hoặc Build"}}
+                                                                                                                                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\EnrollmentDialog.kt:50: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        button("Gửi mẫu đã nghe"){if(!consent.isChecked || id==null || wav==null){status.text="Chọn hồ sơ, đồng ý và ghi mẫu trước"}else request("sample",wav){r->status.text="Chất lượng: "+r.getJSONObject("result").optString("quality")+"; ghi tiếp mẫu khác hoặc Build"}}
+                                                                                                                                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\EnrollmentDialog.kt:50: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        button("Gửi mẫu đã nghe"){if(!consent.isChecked || id==null || wav==null){status.text="Chọn hồ sơ, đồng ý và ghi mẫu trước"}else request("sample",wav){r->status.text="Chất lượng: "+r.getJSONObject("result").optString("quality")+"; ghi tiếp mẫu khác hoặc Build"}}
+                                                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\EnrollmentDialog.kt:50: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        button("Gửi mẫu đã nghe"){if(!consent.isChecked || id==null || wav==null){status.text="Chọn hồ sơ, đồng ý và ghi mẫu trước"}else request("sample",wav){r->status.text="Chất lượng: "+r.getJSONObject("result").optString("quality")+"; ghi tiếp mẫu khác hoặc Build"}}
+                                                                                                                                                                               ~~~~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\EnrollmentDialog.kt:50: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        button("Gửi mẫu đã nghe"){if(!consent.isChecked || id==null || wav==null){status.text="Chọn hồ sơ, đồng ý và ghi mẫu trước"}else request("sample",wav){r->status.text="Chất lượng: "+r.getJSONObject("result").optString("quality")+"; ghi tiếp mẫu khác hoặc Build"}}
+                                                                                                                                                                                                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\EnrollmentDialog.kt:51: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        button("Build prototype"){if(id!=null)request("build",byteArrayOf()){r->status.text="Build đạt; snapshot revision "+r.getJSONObject("result").optInt("active_revision")+". Bật Familiar trong Ngữ cảnh và ưu tiên."}}
+                                                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\EnrollmentDialog.kt:51: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        button("Build prototype"){if(id!=null)request("build",byteArrayOf()){r->status.text="Build đạt; snapshot revision "+r.getJSONObject("result").optInt("active_revision")+". Bật Familiar trong Ngữ cảnh và ưu tiên."}}
+                                                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\EnrollmentDialog.kt:51: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        button("Build prototype"){if(id!=null)request("build",byteArrayOf()){r->status.text="Build đạt; snapshot revision "+r.getJSONObject("result").optInt("active_revision")+". Bật Familiar trong Ngữ cảnh và ưu tiên."}}
+                                                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\EnrollmentDialog.kt:51: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        button("Build prototype"){if(id!=null)request("build",byteArrayOf()){r->status.text="Build đạt; snapshot revision "+r.getJSONObject("result").optInt("active_revision")+". Bật Familiar trong Ngữ cảnh và ưu tiên."}}
+                                                                                                                                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\EnrollmentDialog.kt:52: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        button("Test / unknown bằng mẫu khác"){if(wav!=null && consent.isChecked)request("test",wav){r->val v=r.getJSONObject("result");status.text="${v.optString("label")} · ${v.optString("reason")} · score ${v.optDouble("score")}"}}
+                                                                                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\EnrollmentDialog.kt:52: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        button("Test / unknown bằng mẫu khác"){if(wav!=null && consent.isChecked)request("test",wav){r->val v=r.getJSONObject("result");status.text="${v.optString("label")} · ${v.optString("reason")} · score ${v.optDouble("score")}"}}
+                                                                                                                                                                                                       ~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\EnrollmentDialog.kt:54: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        button("Xóa hồ sơ và audio"){if(id!=null)AlertDialog.Builder(activity).setMessage("Xóa hồ sơ đang chọn và các mẫu trên server?").setNegativeButton("Hủy",null).setPositiveButton("Xóa"){_,_->request("delete",byteArrayOf()){id=null;status.text="Đã xóa; live snapshot sẽ được gỡ"}}.show()}
+                                                                                                                                                                                                                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\EnrollmentDialog.kt:57: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+    private fun update(enabled:Boolean){if(id!=null)request("update",JSONObject().put("enabled",enabled).toString().toByteArray()){status.text="Đã đổi trạng thái; chờ snapshot live"}}
+                                                                                                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\EnrollmentDialog.kt:59: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        if(call!=null){status.text="Đang xử lý yêu cầu trước";return}
+                                    ~~~~~~~~~~~~~~~~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\EnrollmentDialog.kt:60: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        if(!base.startsWith("https://") && !(BuildConfig.DEBUG && base.startsWith("http://"))){status.text="Cần HTTPS";return}
+                                                                                                            ~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\EnrollmentDialog.kt:64: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        status.text="Đang xử lý…";call=http.newCall(b.build())
+                     ~~~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\EnrollmentDialog.kt:66: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            override fun onFailure(c:Call,e:java.io.IOException){handler.post{call=null;if(!closed)status.text="Mạng/worker chưa sẵn sàng"}}
+                                                                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\EnrollmentDialog.kt:67: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            override fun onResponse(c:Call,response:Response){response.use{val ok=it.isSuccessful;val text=it.body?.string();handler.post{call=null;if(!closed){try{val r=JSONObject(text?:"{}");if(ok)done(r)else status.text="Không thực hiện: "+r.optString("error")}catch(_:Exception){status.text="Phản hồi không hợp lệ"}}}}}
+                                                                                                                                                                                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\EnrollmentDialog.kt:67: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            override fun onResponse(c:Call,response:Response){response.use{val ok=it.isSuccessful;val text=it.body?.string();handler.post{call=null;if(!closed){try{val r=JSONObject(text?:"{}");if(ok)done(r)else status.text="Không thực hiện: "+r.optString("error")}catch(_:Exception){status.text="Phản hồi không hợp lệ"}}}}}
+                                                                                                                                                                                                                                ~~~~~~~~~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\EnrollmentDialog.kt:67: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            override fun onResponse(c:Call,response:Response){response.use{val ok=it.isSuccessful;val text=it.body?.string();handler.post{call=null;if(!closed){try{val r=JSONObject(text?:"{}");if(ok)done(r)else status.text="Không thực hiện: "+r.optString("error")}catch(_:Exception){status.text="Phản hồi không hợp lệ"}}}}}
+                                                                                                                                                                                                                                                                                                        ~~~~~~~~~~~~~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\EnrollmentDialog.kt:72: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        if(!consent.isChecked){status.text="Cần xác nhận đồng ý";return}
+                                            ~~~~~~~~~~~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\EnrollmentDialog.kt:77: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        if(rec.state!=AudioRecord.STATE_INITIALIZED || rec.sampleRate!=16000){rec.release();status.text="Mic không hỗ trợ 16 kHz";return}
+                                                                                                         ~~~~~~~~~~~~~~~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\EnrollmentDialog.kt:78: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        recorder=rec;recording=true;wav=null;status.text="Đang ghi có chủ đích, tối đa 5 giây"
+                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\EnrollmentDialog.kt:85: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            handler.post{if(!closed){wav=header+pcm;status.text="Đã ghi ${pcm.size/32000.0} giây. Nghe lại, rồi Gửi hoặc Test."}}
+                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\EnrollmentDialog.kt:85: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            handler.post{if(!closed){wav=header+pcm;status.text="Đã ghi ${pcm.size/32000.0} giây. Nghe lại, rồi Gửi hoặc Test."}}
+                                                                 ~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\EnrollmentDialog.kt:85: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            handler.post{if(!closed){wav=header+pcm;status.text="Đã ghi ${pcm.size/32000.0} giây. Nghe lại, rồi Gửi hoặc Test."}}
+                                                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\MainActivity.kt:43: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        layout.addView(TextView(this).apply{text="HearVis · Android demo";textSize=26f})
+                                                  ~~~~~~~~~~~~~~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\MainActivity.kt:44: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        layout.addView(TextView(this).apply{text="Thu mic khi ứng dụng đang hiển thị. Ra nền/khóa máy sẽ dừng. CED dùng cửa sổ 5 giây, voting 2/3."})
+                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\MainActivity.kt:115: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        val changePriority=CheckBox(this).apply{text="Đổi ưu tiên cho âm được chọn"};box.addView(changePriority)
+                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\MainActivity.kt:119: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        box.addView(TextView(this).apply{text="Ưu tiên 1–5; giữ ngưỡng nhận dạng, voting và mức tối thiểu của âm critical."})
+                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\MainActivity.kt:121: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        val sounds=CheckBox(this).apply{text="Bật Familiar Sounds";isChecked=p.optBoolean("familiar_sounds")};box.addView(sounds)
+                                              ~~~~~~~~~~~~~~~~~~~
+D:\AI_Projects\SoundGuard_CED\tmp\hearvis-mobile\mobile\android\app\src\main\java\org\hearvis\mobile\MainActivity.kt:122: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        val voices=CheckBox(this).apply{text="Bật Familiar Voices";isChecked=p.optBoolean("familiar_voices")};box.addView(voices)
+                                              ~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "SetTextI18n":
+   When calling TextView#setText
+   * Never call Number#toString() to format numbers; it will not handle
+   fraction separators and locale-specific digits properly. Consider using
+   String#format with proper format specifications (%d or %f) instead.
+   * Do not pass a string literal (e.g. "Hello") to display text. Hardcoded
+   text can not be properly translated to other languages. Consider using
+   Android resource strings instead.
+   * Do not build messages by concatenating text chunks. Such messages can not
+   be properly translated.
+
+   https://developer.android.com/guide/topics/resources/localization.html
+
+0 errors, 46 warnings

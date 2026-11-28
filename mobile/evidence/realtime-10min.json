@@ -1,0 +1,83 @@
+{
+  "boundary": "public WAV realtime -> TCP WebSocket -> real VAD/CED -> SG bytes",
+  "google": "disabled, no synthetic transcript",
+  "hardware": "not connected",
+  "cold_ready_seconds": 11.686999999990803,
+  "result": {
+    "audio_samples": 9664000,
+    "elapsed_s": 605.8899999999994,
+    "event_counts": {
+      "active": 1,
+      "metrics": 603,
+      "alert_state": 2,
+      "subtitle": 2,
+      "environmental_sound": 125,
+      "clock": 1,
+      "timing": 120
+    },
+    "nonempty_event_counts": {
+      "clock": 1,
+      "environmental_sound": 120
+    },
+    "server_arrival_frame_end_to_event": {
+      "ced": {
+        "n": 120,
+        "p50_ms": 112.30790615081787,
+        "p95_ms": 263.9210581779479,
+        "max_ms": 2412.0795726776123
+      }
+    },
+    "replay_send_lag": {
+      "n": 18840,
+      "p50_ms": 8.999999991374352,
+      "p95_ms": 16.000000002676984,
+      "max_ms": 191.99999999732142
+    },
+    "model_metrics": {
+      "peak_rss_bytes": 534724608,
+      "max_queue_lag_ms": 125.0,
+      "dropped_frames": 0,
+      "ced_windows_dropped": 0,
+      "cpu_one_core_percent": 10.150357325587162
+    }
+  },
+  "stop_to_ready_seconds": 1.625,
+  "warm_result": {
+    "audio_samples": 224000,
+    "elapsed_s": 15.78200000000652,
+    "event_counts": {
+      "active": 1,
+      "metrics": 16,
+      "alert_state": 2,
+      "subtitle": 2,
+      "environmental_sound": 5,
+      "clock": 1,
+      "timing": 2
+    },
+    "nonempty_event_counts": {
+      "clock": 1,
+      "environmental_sound": 2
+    },
+    "server_arrival_frame_end_to_event": {
+      "ced": {
+        "n": 2,
+        "p50_ms": 132.97438621520996,
+        "p95_ms": 133.59944820404053,
+        "max_ms": 133.6688995361328
+      }
+    },
+    "replay_send_lag": {
+      "n": 314,
+      "p50_ms": 8.00000000861445,
+      "p95_ms": 15.000000011874626,
+      "max_ms": 40.00000000593751
+    },
+    "model_metrics": {
+      "peak_rss_bytes": 534724608,
+      "max_queue_lag_ms": 16.00000000325963,
+      "dropped_frames": 0,
+      "ced_windows_dropped": 0,
+      "cpu_one_core_percent": 10.59355594981187
+    }
+  }
+}

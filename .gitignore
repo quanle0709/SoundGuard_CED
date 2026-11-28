@@ -30,6 +30,11 @@ test_outputs/
 credentials.json
 service-account*.json
 personalization/user_profile.json
+personalization/recognition_settings.json
+personalization/enrollments/**
+!personalization/enrollments/.gitkeep
+benchmark_data/external/personalized_recognition_venv/
+benchmark_data/external/personalized_recognition_models/
 
 *.log
 *.tmp
@@ -65,6 +70,8 @@ benchmark_results/**/checkpoint.json
 benchmark_results/baseline_git_status.txt
 benchmark_results/concurrency_probe_raw/
 benchmark_results/corrected_harness_probe_soak_2/
+benchmark_results/personalized_recognition_domain_shift/
+benchmark_results/personalized_recognition_sound_calibration/
 benchmark_results/layer2_hardware/20260822_204620/
 benchmark_results/layer2_hardware/20260822_204750/
 benchmark_results/layer2_hardware/20260822_205436/
@@ -100,5 +107,14 @@ researcher_test.wav
 
 # Repository-refresh staging and paper drafts are never public artifacts.
 tmp/
+mobile/toolchain/
+mobile/local-data/
+mobile/artifacts/
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/android/**/build/
+mobile/deploy/.env
+mobile/deploy/data/
+mobile/deploy/models/
 docs/paper/*draft*.pdf
 docs/paper/*Draft*.pdf

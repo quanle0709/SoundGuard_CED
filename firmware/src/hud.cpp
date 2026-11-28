@@ -264,6 +264,9 @@ void SoundGuardHUD::renderHomeScreen() {
 }
 
 void SoundGuardHUD::update() {
+#ifdef HEARVIS_BLE
+  if (pairingPin_ != 0) return;
+#endif
   const unsigned long now = millis();
   if (alertActive()) return;
 
@@ -495,7 +498,30 @@ void SoundGuardHUD::renderAlertScreen() {
   commitDisplay();
 }
 
+#ifdef HEARVIS_BLE
+void SoundGuardHUD::setPairingPin(uint32_t pin) {
+  pairingPin_ = (pin >= 1000 && pin <= 9999) ? pin : 0;
+  render();
+}
+#endif
+
 void SoundGuardHUD::render() {
+#ifdef HEARVIS_BLE
+  if (pairingPin_ != 0) {
+    display_.clearDisplay();
+    display_.setFont(nullptr);
+    display_.setTextColor(SSD1306_WHITE);
+    display_.setTextSize(1);
+    display_.setCursor(23, 1);
+    display_.print("PIN");
+    display_.setTextSize(2); // Four 12x16 cells fit within the 64x32 OLED.
+    display_.setCursor(8, 13);
+    display_.print(pairingPin_);
+    display_.setTextSize(1);
+    commitDisplay();
+    return;
+  }
+#endif
   switch (desiredScreen()) {
     case Screen::Alert:
       renderAlertScreen();

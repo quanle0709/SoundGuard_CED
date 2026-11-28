@@ -1,4 +1,5 @@
 from pathlib import Path
+import os
 
 import speech_recognition as sr
 
@@ -14,6 +15,9 @@ def transcribe_audio_file(file_path):
     # they are valid PathLike values. Normalize once at this stable boundary.
     audio_path = str(Path(file_path))
     recognizer = sr.Recognizer()
+    # Mobile worker opts into a bounded provider request; desktop stays unchanged.
+    if os.environ.get("HEARVIS_STT_TIMEOUT"):
+        recognizer.operation_timeout = float(os.environ["HEARVIS_STT_TIMEOUT"])
     with sr.AudioFile(audio_path) as source:
         audio_data = recognizer.record(source)
 

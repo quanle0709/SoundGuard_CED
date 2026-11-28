@@ -1,5 +1,18 @@
 # HearVis Architecture
 
+## Mobile implementation
+
+Android captures 16 kHz mono audio and sends it over WebSocket to the Python server. The server runs the audio branches and priority policy, with Google online transcription when enabled. Results return to Android and then reach the ESP32-C3/OLED over BLE. The glasses perform display work, not model inference. See [mobile setup](../mobile/README.md) and [version/evidence boundaries](MENTOR_REVIEW.md). The reviewed local acceptance session used a laptop server; a laptop-off VPS deployment remains to be documented.
+
+```text
+Phone microphone -> WebSocket -> Python server -> Google STT (speech branch)
+                                    | CED + priority policy
+Phone <- WebSocket display messages -+
+  -> BLE -> ESP32-C3 -> OLED
+```
+
+The sections below retain the earlier evaluated desktop architecture and its own scope.
+
 ## Evaluated boundary
 
 The ISIF 2026 HearSafe prototype is laptop-assisted. The laptop captures audio, performs all model inference and policy decisions, and serializes display frames. The wearable controller validates those frames and renders the OLED. It does not run CED, VAD, DTLN, STT, or emergency inference.

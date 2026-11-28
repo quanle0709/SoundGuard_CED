@@ -1,0 +1,39 @@
+services:
+  backend:
+    image: ${HEARVIS_IMAGE:-hearvis-mobile:local}
+    build:
+      context: ../..
+      dockerfile: mobile/deploy/Dockerfile
+      target: base
+    env_file: .env
+    environment:
+      HEARVIS_HOST: 0.0.0.0
+      HEARVIS_DATA: /data
+      HF_HOME: /models/hf
+      HF_MODULES_CACHE: /tmp/hf-modules
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    volumes:
+      - ./data:/data
+      - ./models:/models:ro
+    tmpfs: ["/tmp:size=256m,mode=1777"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    cpus: 4
+    mem_limit: 8g
+    restart: unless-stopped
+    expose: ["8766"]
+  caddy:
+    image: caddy:2.10.2-alpine
+    environment:
+      HEARVIS_DOMAIN: ${HEARVIS_DOMAIN}
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+volumes:
+  caddy_data:
+  caddy_config:

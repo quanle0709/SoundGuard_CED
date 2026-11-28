@@ -1,0 +1,145 @@
+{
+  "scope": "Linux Docker local real VAD/CED; Google disabled; no phone/glasses",
+  "limits": {
+    "cpus": "2",
+    "memory": "3g",
+    "port": 18766
+  },
+  "engine": {
+    "version": "29.9.3",
+    "os": "Ubuntu 24.04.5 LTS",
+    "kernel": "6.18.54.1-microsoft-standard-WSL2",
+    "memory_bytes": 4109398016
+  },
+  "fixture_sha256": "ca2626d2b49c7c20a3e0f9f8d7aa56f4497643c6bc264ff37764392be2b15753",
+  "source_archive_sha256": "ae82efb25d1037db033e6c983123cb6bdc0fb7e244dc244c8d99809ae8117743",
+  "cold_ready_seconds": 11.252642285,
+  "image_id": "sha256:4760f5471fe78a5f2878f8de53d880ca566d6e92c36fca78ce0351e4081ac127",
+  "app_image_files": [
+    "requirements.lock",
+    "mobile/__init__.py",
+    "mobile/replay.py",
+    "mobile/provision.py",
+    "personalization/schemas.py",
+    "personalization/profile_validator.py",
+    "personalization/sound_labels.py",
+    "personalization/role_knowledge.py",
+    "personalization/recognition.py",
+    "personalization/web_server.py",
+    "personalization/profile_generator.py",
+    "personalization/recognition_model_worker.py",
+    "personalization/runtime.py",
+    "personalization/priority_adapter.py",
+    "personalization/profile_manager.py",
+    "personalization/__init__.py",
+    "personalization/default_profile.json",
+    "soundguard/paths.py",
+    "soundguard/__init__.py",
+    "soundguard/app.py",
+    "mobile/server/profiles.py",
+    "mobile/server/contract.py",
+    "mobile/server/enrollment.py",
+    "mobile/server/embedding.py",
+    "mobile/server/runtime.py",
+    "mobile/server/__init__.py",
+    "mobile/server/__main__.py",
+    "mobile/server/app.py",
+    "mobile/server/personalized.py",
+    "soundguard/speech/voice_activity_detector.py",
+    "soundguard/speech/speech_recognizer.py",
+    "soundguard/speech/speech_enhancer.py",
+    "soundguard/speech/live_speech_to_text.py",
+    "soundguard/speech/__init__.py",
+    "soundguard/audio/streaming_audio.py",
+    "soundguard/audio/audio_capture.py",
+    "soundguard/audio/audio_pipeline.py",
+    "soundguard/audio/__init__.py",
+    "soundguard/detection/sound_taxonomy.py",
+    "soundguard/detection/hud_awareness.py",
+    "soundguard/detection/__init__.py",
+    "soundguard/detection/sound_classifier.py",
+    "soundguard/emergency/fusion_engine.py",
+    "soundguard/emergency/emergency_v3.py",
+    "soundguard/emergency/emergency_system.py",
+    "soundguard/emergency/alert_mapper.py",
+    "soundguard/emergency/__init__.py",
+    "soundguard/display/__init__.py",
+    "soundguard/display/display_transport.py"
+  ],
+  "replay": {
+    "audio_samples": 544000,
+    "elapsed_s": 34.173669917999995,
+    "event_counts": {
+      "active": 1,
+      "metrics": 34,
+      "alert_state": 2,
+      "subtitle": 2,
+      "environmental_sound": 8,
+      "clock": 1,
+      "timing": 6
+    },
+    "nonempty_event_counts": {
+      "clock": 1,
+      "environmental_sound": 6
+    },
+    "server_arrival_frame_end_to_event": {
+      "ced": {
+        "n": 6,
+        "p50_ms": 64.74030017852783,
+        "p95_ms": 956.1518430709839,
+        "max_ms": 1244.0409660339355
+      }
+    },
+    "replay_send_lag": {
+      "n": 942,
+      "p50_ms": 0.909078499997662,
+      "p95_ms": 1.4897429499992674,
+      "max_ms": 19.541340000007068
+    },
+    "model_metrics": {
+      "peak_rss_bytes": 600174592,
+      "max_queue_lag_ms": 98.68442799999855,
+      "dropped_frames": 0,
+      "ced_windows_dropped": 0,
+      "cpu_one_core_percent": 12.40937930627788
+    }
+  },
+  "passed": true,
+  "container_state": {
+    "Status": "running",
+    "Running": true,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 982,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-11-05T13:27:23.397449134Z",
+    "FinishedAt": "0001-01-01T00:00:00Z",
+    "Health": {
+      "Status": "healthy",
+      "FailingStreak": 0,
+      "Log": [
+        {
+          "Start": "2026-11-05T20:27:28.589243112+07:00",
+          "End": "2026-11-05T20:27:28.938654012+07:00",
+          "ExitCode": 1,
+          "Output": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nAssertionError\n"
+        },
+        {
+          "Start": "2026-11-05T20:27:33.9403738+07:00",
+          "End": "2026-11-05T20:27:34.270688415+07:00",
+          "ExitCode": 0,
+          "Output": ""
+        },
+        {
+          "Start": "2026-11-05T20:28:04.272228765+07:00",
+          "End": "2026-11-05T20:28:04.687894906+07:00",
+          "ExitCode": 0,
+          "Output": ""
+        }
+      ]
+    }
+  }
+}
