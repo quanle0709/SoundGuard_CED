@@ -2,7 +2,7 @@
 
 [Back to HearVis](../README.md)
 
-These setup and test instructions are retained from the previous README. They were not revalidated against the current code during the report-based README rewrite. They describe the laptop workflow; the mobile architecture in the project overview is not an Android/server deployment guide.
+These setup and test instructions are retained from the previous README, with paths updated for the repository cleanup. They were not revalidated against the current code during the report-based README rewrite. They describe the laptop workflow; the mobile architecture in the project overview is not an Android/server deployment guide.
 
 ## Preserved wiring note
 
@@ -13,6 +13,8 @@ The previous README records this operator-confirmed wiring update, which is newe
 | Display bus | I2C address `0x3C`, SDA GPIO4, SCL GPIO3 in the current ESP32-C3 build; wiring confirmed by the operator on 2026-11-09 (previous build used SCL GPIO5) |
 
 ## Installation
+
+For test dependencies, run `python -m pip install -r requirements/dev.txt` from the repository root. See [dependency groups](../requirements/README.md).
 
 Windows PowerShell is the documented host environment. Python package and model compatibility can vary; use an isolated environment.
 
@@ -101,7 +103,7 @@ Environment-variable and protocol names containing `SOUNDGUARD` are preserved fo
 Run the lightweight offline software checks:
 
 ```powershell
-.\run_software_tests.ps1
+.\tools\run_software_tests.ps1
 ```
 
 Run the broader local suite without deliberately invoking microphone capture or Google STT:

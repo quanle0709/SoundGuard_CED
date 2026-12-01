@@ -359,7 +359,7 @@ Environment-variable and protocol names containing `SOUNDGUARD` are preserved fo
 Run the lightweight offline software checks:
 
 ```powershell
-.\run_software_tests.ps1
+.\tools\run_software_tests.ps1
 ```
 
 Run the broader local suite without deliberately invoking microphone capture or Google STT:

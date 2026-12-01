@@ -1,6 +1,36 @@
-# Repository Layout
+# Repository layout
 
 SoundGuard_CED keeps one compatibility launcher at the root while the host implementation lives in the importable `soundguard/` package. A clone can still run `python app.py` without installing the repository itself.
+
+## Start here
+
+The root keeps five files: `README.md`, `app.py`, `requirements.txt`, `pytest.ini` and `.gitignore`. Supplemental dependencies, scripts and unrelated uploads live in named folders.
+
+```text
+SoundGuard_CED/
+├── README.md                 Product overview
+├── app.py                    Host launcher
+├── requirements.txt          Core Python dependencies
+├── pytest.ini                Test discovery
+├── .gitignore                Local/generated file exclusions
+├── soundguard/               Audio, recognition, policy and display runtime
+├── personalization/          Optional user profiles and recognition
+├── mobile/                   Android app, server and deployment
+├── firmware/                 ESP32 display firmware
+├── requirements/             Development and optional model dependencies
+├── tools/                    Setup, diagnostics and software-test runner
+├── tests/                    Automated software tests
+├── benchmark/                Evaluation code
+├── benchmark_v1/             Retained fixed-file evaluation workflow
+├── benchmark_data/           Manifests and mappings; local dataset caches
+├── benchmark_results/        Historical evaluation evidence
+├── human_study/              Study protocol and tooling
+├── docs/                     Guides, research records and public images
+│   └── archive/sm27/         Unrelated XML uploads retained unchanged
+└── external/                 Third-party components and attribution
+```
+
+For installation and usage, see the [developer quick start](DEVELOPER_QUICKSTART.md). For dependency choices, see [requirements](../requirements/README.md).
 
 ## Current code and entry points
 
@@ -15,10 +45,26 @@ SoundGuard_CED keeps one compatibility launcher at the root while the host imple
 | `soundguard/display/` | Host display policy and serial framing. |
 | `personalization/` | Optional, post-recognition profile and priority logic. |
 | `firmware/` | PlatformIO firmware for the ESP32/ESP32-C3 display controller. |
+| `mobile/` | Android application, server integration and deployment tooling. |
+| `requirements/` | Supplemental development and optional model dependency lists. |
 | `tests/` | Host unit tests and firmware source-contract tests. |
-| `tools/` | Operator-invoked hardware and transport diagnostics. |
+| `tools/` | Environment setup, software-test runner, hardware and transport diagnostics. |
 
-`run_software_tests.ps1` remains at the root because it is a documented compatibility entry point. Configuration files stay next to the subsystem that owns them: firmware configuration under `firmware/`, study configuration under `human_study/`, benchmark configuration under `benchmark/`, and personalization defaults under `personalization/`.
+Run the offline software checks with `.\tools\run_software_tests.ps1`. The script resolves the repository root from its own location and restores the caller's working directory after execution. It uses the repository's `.venv` when available, otherwise `python`; `-PythonExecutable` accepts an explicit interpreter.
+
+Configuration files stay next to the subsystem that owns them: firmware configuration under `firmware/`, study configuration under `human_study/`, benchmark configuration under `benchmark/`, and personalization defaults under `personalization/`.
+
+## Paths moved during root cleanup
+
+| Previous root file | New location |
+| --- | --- |
+| `requirements-dev.txt` | [`requirements/dev.txt`](../requirements/dev.txt) |
+| `requirements-personalized-recognition.txt` | [`requirements/personalized-recognition.txt`](../requirements/personalized-recognition.txt) |
+| `run_software_tests.ps1` | [`tools/run_software_tests.ps1`](../tools/run_software_tests.ps1) |
+| `sm27_minh_quan_base.xml` | [`docs/archive/sm27/sm27_minh_quan_base.xml`](archive/sm27/sm27_minh_quan_base.xml) |
+| `sm27_minh_quan_gk.xml` | [`docs/archive/sm27/sm27_minh_quan_gk.xml`](archive/sm27/sm27_minh_quan_gk.xml) |
+
+Active commands and helpers use the new paths. Historical research records retain the paths recorded at the time of each experiment. The benchmark directories stay in place because dataset caches, evaluation tooling and preserved evidence refer to those locations.
 
 ## Evaluation and research material
 
@@ -40,4 +86,4 @@ The ignore rules retain virtual environments, caches, model weights, downloaded/
 
 ## Packaging decision
 
-The repository remains dependency-file driven (`requirements.txt` and `requirements-dev.txt`) rather than an installable distribution. The top-level `soundguard/` package is importable directly from a clone, so `python app.py` preserves the existing workflow without `sys.path` manipulation or an editable install.
+The repository remains dependency-file driven (`requirements.txt` and `requirements/dev.txt`) rather than an installable distribution. The top-level `soundguard/` package is importable directly from a clone, so `python app.py` preserves the existing workflow without `sys.path` manipulation or an editable install.

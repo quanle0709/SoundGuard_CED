@@ -38,7 +38,7 @@ Synthetic study fixtures are software-test data only and must never be presented
 ## Safe verification commands
 
 ```powershell
-.\run_software_tests.ps1
+.\tools\run_software_tests.ps1
 python -m pytest -q
 pio run -d firmware -e esp32c3
 pio run -d firmware -e esp32dev

@@ -7,7 +7,7 @@ This directory is extended in place. Audio files are never rewritten. Describe e
 Run software tests first:
 
 ```powershell
-.\run_software_tests.ps1
+.\tools\run_software_tests.ps1
 ```
 
 Run the offline benchmark without external STT:

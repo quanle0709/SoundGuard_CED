@@ -65,4 +65,4 @@ Regenerate the four original diagrams with Pillow:
 python docs/images/readme/generate_visuals.py
 ```
 
-The embedded PDF images are source assets, not outputs of that generator. A copy of the prior README's installation, execution, testing, attribution and operator-confirmed wiring note is retained in [DEVELOPER_QUICKSTART.md](DEVELOPER_QUICKSTART.md). This preserves the existing GPIO3 update without replacing it with the older English report's GPIO5 wiring description.
+The embedded PDF images are source assets, not outputs of that generator. A copy of the prior README's installation, execution, testing, attribution and operator-confirmed wiring note is retained in [DEVELOPER_QUICKSTART.md](DEVELOPER_QUICKSTART.md). The later repository cleanup updates the test-runner path to `tools/run_software_tests.ps1`. This preserves the existing GPIO3 update without replacing it with the older English report's GPIO5 wiring description.

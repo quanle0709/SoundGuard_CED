@@ -77,7 +77,7 @@ Each directory contains metadata, PCM WAV samples, and (after build) `prototype.
 | Sound embedding | EfficientAT `mn10_as`, official 32 kHz / 128-mel / 800-window / 320-hop preprocessing, 960-D pooled feature | source `a425fdce92572e602a1d5634799bd9f1f2efa806`; weight SHA-256 `0bd7dc2443af498c289a2e739f02ebb515d6aa3fd3ab9db539c86123ae368a4e` | EfficientAT code is MIT; the checkpoint is AudioSet-trained. Confirm downstream dataset/model terms before redistribution. |
 | Speaker embedding | WeSpeaker `ECAPA-TDNN512-LM`, ONNX Runtime CPU, official 16 kHz Kaldi fbank80 + CMN, 192-D output | HF revision `a2f3dcb1c8702caccc7a55ceb57f5e8d1842112b`; ONNX SHA-256 `d71b85d9b48058ef68004f04f1b78acebefb9dfcf542e19b976a12a5ad1f10b0` | WeSpeaker code is Apache-2.0; the model card identifies CC-BY-4.0 and VoxCeleb2 training data. Voice enrollment itself is biometric/personal data. |
 
-The sound checkpoint's complete SHA-256 is recorded by the worker and in the evaluation artifact. Optional Python versions are pinned in `requirements-personalized-recognition.txt`.
+The sound checkpoint's complete SHA-256 is recorded by the worker and in the evaluation artifact. Optional Python versions are pinned in `requirements/personalized-recognition.txt`.
 
 ## Reproducible public-dataset verification
 

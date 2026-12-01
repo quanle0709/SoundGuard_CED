@@ -52,7 +52,7 @@ def main() -> int:
         "PIP_CACHE_DIR": str(pip_cache), "HF_HOME": str(MODELS / "huggingface"),
     })
     run([python, "-m", "pip", "install", "-r",
-         ROOT / "requirements-personalized-recognition.txt"], env=env)
+         ROOT / "requirements" / "personalized-recognition.txt"], env=env)
     if args.smoke_sound or args.smoke_voice:
         sys.path.insert(0, str(ROOT))
         from personalization.recognition import EmbeddingClient

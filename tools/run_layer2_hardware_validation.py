@@ -1060,7 +1060,7 @@ def main() -> int:
         (output / "soak_summary.json").write_text(json.dumps(soak, indent=2), encoding="utf-8")
         print(f"soak=complete duration={soak['actual_duration_seconds']:.1f}", flush=True)
 
-        regression_command = ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ROOT / "run_software_tests.ps1")]
+        regression_command = ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ROOT / "tools" / "run_software_tests.ps1")]
         official = run(regression_command, raw_dir / "official_regression.log", timeout=1200)
         pytest_run = run([str(python), "-m", "pytest", "-q"], raw_dir / "pytest_full.log", timeout=1800)
         final_c3 = run([str(pio), "run", "-d", "firmware", "-e", "esp32c3"], raw_dir / "final_build_esp32c3.log")
